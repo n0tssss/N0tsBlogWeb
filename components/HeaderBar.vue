@@ -7,5 +7,5 @@
 -->
 
 <template>
-    <div>test</div>
+    <div>headerBar</div>
 </template>

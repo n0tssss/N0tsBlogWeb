@@ -1,18 +1,32 @@
 <!--
  * @Author: N0ts
  * @Date: 2022-10-12 09:51:00
- * @Description: 
+ * @Description: 首页
  * @FilePath: /nuts-blog-web/pages/index.vue
  * @Mail：mail@n0ts.cn
 -->
 <template>
-    <HeaderBar />
+    <div>
+        {{ title }}
+        <HeaderBar />
+    </div>
 </template>
 
-<script lang="ts">
-import Vue from "vue";
-
-export default Vue.extend({
-    name: "IndexPage"
-});
+<script>
+export default {
+    data() {
+        return {
+            title: "123"
+        };
+    },
+    asyncData() {
+        return new Promise((resolve, reject) => {
+            setTimeout(() => {
+                resolve({
+                    title: "test"
+                });
+            }, 1000);
+        });
+    }
+};
 </script>
