@@ -7,5 +7,8 @@
  */
 
 export default defineAppConfig({
-    title: "Nuts Blog"
+    baseAPI:
+        process.env.NODE_ENV === "production"
+            ? "https://blogapi.n0ts.cn/api/"
+            : "http://localhost:8000/api/"
 });

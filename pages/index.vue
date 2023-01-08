@@ -11,7 +11,13 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from "vue";
+useHead({
+    // title: "文章页面",
+    titleTemplate: (titleChunk) => {
+        return `${titleChunk} - 最爱冰激凌`;
+    },
+    meta: [{ name: "description", content: "My amazing site." }]
+});
 </script>
 
 <style scoped lang="less">
