@@ -7,21 +7,27 @@
 -->
 
 <template>
-    <div>123</div>
+    <main>首页</main>
 </template>
 
 <script setup lang="ts">
+import { reactive } from "vue";
+import http from "@/server/index";
+import PageInfo from "@/types/PageInfo";
+
 useHead({
-    // title: "文章页面",
-    titleTemplate: (titleChunk) => {
-        return `${titleChunk} - 最爱冰激凌`;
-    },
-    meta: [{ name: "description", content: "My amazing site." }]
+    titleTemplate: "%s - 最爱冰激凌"
 });
+
+/**
+ * 获取文章列表
+ */
+const artileListData = reactive(new PageInfo());
+async function getArticleList() {
+    artileListData.mapResponse(await http("/api/pc/article"));
+    console.log("🚀 文章列表 | artileListData", artileListData);
+}
+getArticleList();
 </script>
 
-<style scoped lang="less">
-div {
-    color: @test;
-}
-</style>
+<style scoped lang="less"></style>
