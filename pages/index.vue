@@ -24,7 +24,7 @@ useHead({
  */
 const artileListData = reactive(new PageInfo());
 async function getArticleList() {
-    artileListData.mapResponse(await http("/api/pc/article"));
+    artileListData.mapResponse(await http.get("/api/pc/article"));
     console.log("🚀 文章列表 | artileListData", artileListData);
 }
 getArticleList();

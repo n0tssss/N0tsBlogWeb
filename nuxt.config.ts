@@ -7,6 +7,8 @@
  * @Mail：mail@n0ts.cn
  */
 
+import http from "@/server/index";
+
 export default defineNuxtConfig({
     app: {
         head: {

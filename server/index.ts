@@ -38,7 +38,7 @@ interface IResponse<T> {
  * @param errorCallBack 错误回调
  * @returns 请求响应
  */
-export default async function http<T>(
+async function http<T>(
     url: string,
     options?: IUseFetchOptions,
     errorCallBack?: Function
@@ -68,3 +68,9 @@ export default async function http<T>(
         handle: responseData
     };
 }
+
+export default {
+    get(url: string, options?: IUseFetchOptions, errorCallBack?: Function) {
+        return http(url, options, errorCallBack);
+    }
+};
