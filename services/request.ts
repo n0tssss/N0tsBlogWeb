@@ -2,7 +2,7 @@
  * @Author: N0ts
  * @Date: 2023-01-08 14:19:25
  * @Description: api 配置
- * @FilePath: /nuts-blog-web/server/index.ts
+ * @FilePath: /nuts-blog-web/services/request.ts
  * @Mail：mail@n0ts.cn
  */
 
@@ -11,10 +11,7 @@
  */
 interface IUseFetchOptions {
     key?: string;
-    method?: string;
     query?: URLSearchParams;
-    params?: URLSearchParams;
-    body?: RequestInit["body"] | Record<string, any>;
     headers?: HeadersInit;
     baseURL?: string;
     server?: boolean;
@@ -40,6 +37,9 @@ interface IResponse<T> {
  */
 async function http<T>(
     url: string,
+    method: string,
+    params?: any,
+    body?: any,
     options?: IUseFetchOptions,
     errorCallBack?: Function
 ) {
@@ -48,6 +48,7 @@ async function http<T>(
 
     const responseData = await useFetch<IResponse<T>>(url, {
         ...options,
+        method,
         onRequest({ request, options }) {
             // options.headers = options.headers || {};
             // options.headers.authorization = "...";
@@ -70,7 +71,20 @@ async function http<T>(
 }
 
 export default {
-    get(url: string, options?: IUseFetchOptions, errorCallBack?: Function) {
-        return http(url, options, errorCallBack);
+    get(
+        url: string,
+        params?: any,
+        options?: IUseFetchOptions,
+        errorCallBack?: Function
+    ) {
+        return http(url, "GET", options, errorCallBack);
+    },
+    post(
+        url: string,
+        data?: any,
+        options?: IUseFetchOptions,
+        errorCallBack?: Function
+    ) {
+        return http(url, "POST", options, errorCallBack);
     }
 };

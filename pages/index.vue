@@ -12,8 +12,8 @@
 
 <script setup lang="ts">
 import { reactive } from "vue";
-import http from "@/server/index";
-import PageInfo from "@/types/PageInfo";
+import http from "@/services/index";
+import PageInfo from "@/services/types/PageInfo";
 
 useHead({
     titleTemplate: "%s - 最爱冰激凌"
@@ -24,7 +24,7 @@ useHead({
  */
 const artileListData = reactive(new PageInfo());
 async function getArticleList() {
-    artileListData.mapResponse(await http.get("/api/pc/article"));
+    artileListData.mapResponse(await http.acticle.getList());
     console.log("🚀 文章列表 | artileListData", artileListData);
 }
 getArticleList();

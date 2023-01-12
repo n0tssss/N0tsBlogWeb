@@ -7,7 +7,7 @@
  * @Mail：mail@n0ts.cn
  */
 
-import http from "@/server/index";
+import http from "~~/services/request";
 
 export default defineNuxtConfig({
     app: {
