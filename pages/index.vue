@@ -7,13 +7,14 @@
 -->
 
 <template>
-    <main>首页</main>
+    <div>
+        <main>首页</main>
+        <NuxtLink to="/article">文章</NuxtLink>
+    </div>
 </template>
 
 <script setup lang="ts">
-import { reactive } from "vue";
 import http from "@/services/index";
-import PageInfo from "@/services/types/PageInfo";
 
 useHead({
     titleTemplate: "%s - 最爱冰激凌"
@@ -22,10 +23,10 @@ useHead({
 /**
  * 获取文章列表
  */
-const artileListData = reactive(new PageInfo());
+const acticleList = ref();
 async function getArticleList() {
-    artileListData.mapResponse(await http.acticle.getList());
-    console.log("🚀 文章列表 | artileListData", artileListData);
+    acticleList.value = await http.acticle.getList();
+    console.log("🚀 文章列表 | acticleList.value", acticleList.value);
 }
 getArticleList();
 </script>

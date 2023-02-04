@@ -1,12 +1,24 @@
+/*
+ * @Author: N0ts
+ * @Date: 2023-01-12 13:13:43
+ * @Description: 文章 api
+ * @FilePath: /nuts-blog-web/services/acticle/acticle.ts
+ * @Mail：mail@n0ts.cn
+ */
+
 import http from "@/services/request";
 import * as type from "./type";
+import PageInfo from "@/services/types/PageInfo";
 
 export default {
     /**
      * 获取文章列表
-     * @returns
      */
-    getList(param?: type.IActicleList) {
-        return http.get("/api/pc/article", param);
+    getList(params?: type.IActicleList) {
+        return http<PageInfo<type.IActile>>({
+            url: "/api/pc/article",
+            method: "GET",
+            params
+        });
     }
 };

@@ -17,3 +17,18 @@ export interface IActicleList extends IGetPageInfo {
     isDraft?: boolean; // 是否是草稿
     title?: string; // 文章标题
 }
+
+export interface IActile {
+    articleTags: string;
+    author: number;
+    authorName: string;
+    classifyId: number;
+    classifyName: string;
+    createTime: string;
+    id: number;
+    isDraft: boolean;
+    password: boolean;
+    title: string;
+    updateTime: string;
+    views: number;
+}

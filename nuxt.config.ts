@@ -7,8 +7,6 @@
  * @Mail：mail@n0ts.cn
  */
 
-import http from "~~/services/request";
-
 export default defineNuxtConfig({
     app: {
         head: {
@@ -26,6 +24,9 @@ export default defineNuxtConfig({
                     content: "n0ts,nutssss,blog,坚果,博客,syg,tqy,xhj"
                 }
             ]
-        }
-    }
+        },
+        // 页面过渡
+        pageTransition: { name: "page", mode: "out-in" }
+    },
+    css: ["@/assets/css/global.less"]
 });

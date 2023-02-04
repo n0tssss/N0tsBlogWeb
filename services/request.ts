@@ -6,6 +6,8 @@
  * @Mail：mail@n0ts.cn
  */
 
+import PageInfo from "@/services/types/PageInfo";
+
 /**
  * 请求参数
  */
@@ -19,6 +21,15 @@ interface IUseFetchOptions {
     immediate?: boolean;
 }
 
+interface HttpConfig {
+    url: string;
+    method: "GET" | "POST" | "PUT" | "DELETE";
+    params?: any;
+    body?: any;
+    options?: IUseFetchOptions;
+    errorCallBack?: Function;
+}
+
 /**
  * 响应体
  */
@@ -29,26 +40,17 @@ interface IResponse<T> {
 }
 
 /**
- * 请求
- * @param url 请求地址
- * @param options 请求参数
- * @param errorCallBack 错误回调
+ * 请求配置
+ * @param config 请求参数
  * @returns 请求响应
  */
-async function http<T>(
-    url: string,
-    method: string,
-    params?: any,
-    body?: any,
-    options?: IUseFetchOptions,
-    errorCallBack?: Function
-) {
+export default async function http<T>(config: HttpConfig) {
     const appConfig = useAppConfig();
-    url = appConfig.baseAPI + url;
+    config.url = appConfig.baseAPI + config.url;
 
-    const responseData = await useFetch<IResponse<T>>(url, {
-        ...options,
-        method,
+    const responseData = await useFetch<IResponse<T>>(config.url, {
+        ...config,
+        ...config.options,
         onRequest({ request, options }) {
             // options.headers = options.headers || {};
             // options.headers.authorization = "...";
@@ -58,33 +60,14 @@ async function http<T>(
             return response._data;
         },
         onResponseError({ request, response, options }) {
-            if (errorCallBack) {
-                errorCallBack(response);
+            if (config.errorCallBack) {
+                config.errorCallBack(response);
             }
         }
     });
 
     return {
-        ...responseData.data.value?.data,
-        handle: responseData
+        ...responseData.data.value,
+        handle: { ...responseData }
     };
 }
-
-export default {
-    get(
-        url: string,
-        params?: any,
-        options?: IUseFetchOptions,
-        errorCallBack?: Function
-    ) {
-        return http(url, "GET", options, errorCallBack);
-    },
-    post(
-        url: string,
-        data?: any,
-        options?: IUseFetchOptions,
-        errorCallBack?: Function
-    ) {
-        return http(url, "POST", options, errorCallBack);
-    }
-};

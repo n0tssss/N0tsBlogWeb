@@ -6,7 +6,10 @@
  * @Mail：mail@n0ts.cn
 -->
 <template>
-    <div>{{ route.params.id }}</div>
+    <div>
+        <div>内容：{{ route.params.id }}</div>
+        <NuxtLink to="/">返回首页</NuxtLink>
+    </div>
 </template>
 
 <script setup lang="ts">
