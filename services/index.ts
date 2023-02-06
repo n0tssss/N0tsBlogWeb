@@ -7,7 +7,9 @@
  */
 
 import acticle from "./acticle/acticle";
+import configures from "./configures/configures";
 
 export default {
-    acticle
+    acticle,
+    configures
 };

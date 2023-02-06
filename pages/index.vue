@@ -23,10 +23,10 @@ useHead({
 /**
  * 获取文章列表
  */
-const acticleList = ref();
+let articleList;
 async function getArticleList() {
-    acticleList.value = await http.acticle.getList();
-    console.log("🚀 文章列表 | acticleList.value", acticleList.value);
+    articleList = await http.acticle.getList();
+    console.log("🚀 文章列表 | articleList", articleList);
 }
 getArticleList();
 </script>
