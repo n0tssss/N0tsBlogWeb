@@ -15,7 +15,34 @@
     </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import http from "@/services/index";
+
+// 博客信息获取配置
+const blogInfo = await http.configures.getBlogInfo();
+useHead({
+    title: `${blogInfo.data?.blogTitle} - ${blogInfo.data?.blogSubTitle}`,
+    meta: [
+        {
+            name: "description",
+            content: `${blogInfo.data?.description}`
+        },
+        {
+            name: "keywords",
+            content: `${blogInfo.data?.keywords}`
+        }
+    ],
+    link() {
+        return [
+            {
+                rel: "icon",
+                type: "image/x-icon",
+                href: `${blogInfo.data?.favicon}`
+            }
+        ];
+    }
+});
+</script>
 
 <style scoped lang="less">
 #blank {

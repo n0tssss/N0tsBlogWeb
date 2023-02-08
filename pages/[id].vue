@@ -17,7 +17,7 @@ const route = useRoute();
 
 useHead({
     // title: "文章页面",
-    titleTemplate: "文章页面 - %s",
+    titleTemplate: "文章页面 | %s",
     meta: [{ name: "description", content: "My amazing site." }]
 });
 </script>

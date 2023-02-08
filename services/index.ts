@@ -8,8 +8,10 @@
 
 import acticle from "./acticle/acticle";
 import configures from "./configures/configures";
+import menus from "./menus/menus";
 
 export default {
     acticle,
-    configures
+    configures,
+    menus
 };

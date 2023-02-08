@@ -15,13 +15,10 @@ export default {
      * @param name 配置名
      * @returns 配置信息
      */
-    get(name: string) {
-        return http<type.IConfigures>({
+    getBlogInfo() {
+        return http<type.IBlogInfo>({
             url: "/api/pc/configures",
-            method: "GET",
-            params: {
-                name
-            }
+            method: "GET"
         });
     }
 };

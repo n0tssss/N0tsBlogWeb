@@ -16,10 +16,6 @@
 <script setup lang="ts">
 import http from "@/services/index";
 
-useHead({
-    titleTemplate: "%s - 最爱冰激凌"
-});
-
 /**
  * 获取文章列表
  */
