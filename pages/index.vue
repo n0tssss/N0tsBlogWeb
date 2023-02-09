@@ -22,7 +22,7 @@ import http from "@/services/index";
 let articleList;
 async function getArticleList() {
     articleList = await http.acticle.getList();
-    console.log("🚀 文章列表 | articleList", articleList);
+    // console.log("🚀 文章列表 | articleList", articleList);
 }
 getArticleList();
 </script>

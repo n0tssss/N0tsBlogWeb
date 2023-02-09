@@ -3,6 +3,7 @@ declare module '@vue/runtime-core' {
   export interface GlobalComponents {
     'FooterCom': typeof import("../components/footerCom.vue")['default']
     'HeaderCom': typeof import("../components/headerCom.vue")['default']
+    'SideBarCom': typeof import("../components/sideBarCom.vue")['default']
     'NuxtWelcome': typeof import("../node_modules/@nuxt/ui-templates/dist/templates/welcome.vue")['default']
     'NuxtLayout': typeof import("../node_modules/nuxt/dist/app/components/layout")['default']
     'NuxtErrorBoundary': typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary")['default']
@@ -23,6 +24,7 @@ declare module '@vue/runtime-core' {
     'Body': typeof import("../node_modules/nuxt/dist/head/runtime/components")['Body']
     'LazyFooterCom': typeof import("../components/footerCom.vue")['default']
     'LazyHeaderCom': typeof import("../components/headerCom.vue")['default']
+    'LazySideBarCom': typeof import("../components/sideBarCom.vue")['default']
     'LazyNuxtWelcome': typeof import("../node_modules/@nuxt/ui-templates/dist/templates/welcome.vue")['default']
     'LazyNuxtLayout': typeof import("../node_modules/nuxt/dist/app/components/layout")['default']
     'LazyNuxtErrorBoundary': typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary")['default']
@@ -46,6 +48,7 @@ declare module '@vue/runtime-core' {
 
 export const FooterCom: typeof import("../components/footerCom.vue")['default']
 export const HeaderCom: typeof import("../components/headerCom.vue")['default']
+export const SideBarCom: typeof import("../components/sideBarCom.vue")['default']
 export const NuxtWelcome: typeof import("../node_modules/@nuxt/ui-templates/dist/templates/welcome.vue")['default']
 export const NuxtLayout: typeof import("../node_modules/nuxt/dist/app/components/layout")['default']
 export const NuxtErrorBoundary: typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary")['default']
@@ -66,6 +69,7 @@ export const Html: typeof import("../node_modules/nuxt/dist/head/runtime/compone
 export const Body: typeof import("../node_modules/nuxt/dist/head/runtime/components")['Body']
 export const LazyFooterCom: typeof import("../components/footerCom.vue")['default']
 export const LazyHeaderCom: typeof import("../components/headerCom.vue")['default']
+export const LazySideBarCom: typeof import("../components/sideBarCom.vue")['default']
 export const LazyNuxtWelcome: typeof import("../node_modules/@nuxt/ui-templates/dist/templates/welcome.vue")['default']
 export const LazyNuxtLayout: typeof import("../node_modules/nuxt/dist/app/components/layout")['default']
 export const LazyNuxtErrorBoundary: typeof import("../node_modules/nuxt/dist/app/components/nuxt-error-boundary")['default']

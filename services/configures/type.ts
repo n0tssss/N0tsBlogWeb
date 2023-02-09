@@ -33,7 +33,7 @@ export interface IBlogInfo {
     /** @prop 站长邮箱 */
     adminMail?: string;
     /** @prop 站长头像 */
-    adminHeadImg?: string;
+    adminHead?: string;
     /** @prop 站长介绍 */
     adminDescription?: string;
     /** @prop 站长社交链接 */

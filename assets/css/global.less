@@ -4,7 +4,7 @@
     font-family: "Source Serif Pro", "Noto Serif SC", -apple-system,
         "SF UI Text", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei",
         sans-serif;
-    --theme-color: #74b3ec;
+    --theme-color: #5fb4f1;
 }
 
 html,
@@ -27,4 +27,21 @@ body,
 
 a {
     text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+.menus ul li,
+.menus ul li a,
+.menus ul li p,
+.menus > ul > li .children,
+.menus > ul > li .children li {
+    transition: all 0.1s ease-in-out;
+}
+
+#sidebar > div,
+#me img {
+    transition: all 0.2s ease-in-out;
 }

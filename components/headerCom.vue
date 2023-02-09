@@ -13,15 +13,44 @@
             <p>{{ blogInfo.data?.blogSubTitle }}</p>
         </div>
         <div class="menus">
+            <!-- 一级菜单 -->
             <ul>
-                <li v-for="menu in menus.data" :key="menu.id">
-                    <p v-if="menu.url == ''">{{ menu.name }}</p>
-                    <router-link v-else-if="menu.isLocalLink" :to="menu.url">{{
-                        menu.name
-                    }}</router-link>
+                <li
+                    v-for="menu in menus.data"
+                    :key="menu.id"
+                    :class="
+                        route.path == menu.url || menu.url == '' ? 'active' : ''
+                    "
+                >
+                    <!-- 下拉按钮 -->
+                    <p v-if="menu.url == ''">
+                        {{ menu.name }}
+                        <Down />
+                    </p>
+                    <!-- 内页按钮 -->
+                    <nuxt-link
+                        v-else-if="isLocalLink(menu.url)"
+                        :to="menu.url"
+                        >{{ menu.name }}</nuxt-link
+                    >
+                    <!-- 外链按钮 -->
                     <a v-else :href="menu.url" target="_blank">{{
                         menu.name
                     }}</a>
+
+                    <!-- 二级菜单 -->
+                    <ul class="children" v-if="menu.children.length > 0">
+                        <li v-for="(item, index) in menu.children" :key="index">
+                            <nuxt-link
+                                v-if="isLocalLink(item.url)"
+                                :to="item.url"
+                                >{{ item.name }}
+                            </nuxt-link>
+                            <a v-else :href="item.url" target="_blank">{{
+                                item.name
+                            }}</a>
+                        </li>
+                    </ul>
                 </li>
             </ul>
         </div>
@@ -30,21 +59,22 @@
 
 <script setup lang="ts">
 import http from "@/services/index";
+import { Down } from "@icon-park/vue-next";
+
+const route = useRoute();
 
 /**
  * 获取博客标题
  */
 const blogInfo = await http.configures.getBlogInfo();
-// console.log("🚀 博客信息 | blogInfo", blogInfo);
-
 /**
  * 获取菜单列表
  */
 const menus = await http.menus.getList("header");
-menus.data?.forEach((menu) => {
-    menu.isLocalLink = menu.url[0] == "/";
-});
-console.log("🚀 菜单列表 | menus", menus);
+
+function isLocalLink(url: string) {
+    return url[0] == "/";
+}
 </script>
 
 <style scoped lang="less">
@@ -58,7 +88,7 @@ console.log("🚀 菜单列表 | menus", menus);
     box-sizing: border-box;
     box-shadow: 0 3px 0 var(--theme-color), 0 5px 5px rgba(0, 0, 0, 0.3);
     border-radius: 30px;
-    padding: 0 50px;
+    padding: 0 30px;
 }
 
 .title {
@@ -80,20 +110,19 @@ console.log("🚀 菜单列表 | menus", menus);
     justify-content: flex-end;
     box-sizing: border-box;
 
-    ul {
+    > ul {
         display: flex;
         align-items: center;
-        list-style: none;
 
-        li {
+        > li {
             margin-left: 10px;
             font-size: 16px;
             font-weight: 500;
             cursor: pointer;
             border-radius: 10px;
             border: 1px solid #dadada;
-            padding: 5px 15px;
             box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
+            position: relative;
 
             &:hover {
                 color: var(--theme-color);
@@ -101,8 +130,90 @@ console.log("🚀 菜单列表 | menus", menus);
 
             a,
             p {
-                color: #999999;
+                color: #525252;
                 font-size: 0.9rem;
+                display: flex;
+                padding: 5px 10px;
+            }
+
+            .i-icon {
+                display: flex;
+                align-items: center;
+                margin-left: 3px;
+            }
+
+            &:hover {
+                background-color: var(--theme-color);
+                border: 1px solid var(--theme-color);
+
+                a,
+                p {
+                    color: #ffffff;
+                }
+            }
+
+            .children {
+                position: absolute;
+                background-color: #1e2b45;
+                display: flex;
+                flex-wrap: wrap;
+                padding: 10px 0;
+                top: 150%;
+                border-radius: 10px;
+                width: 150px;
+                z-index: 1;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(10px);
+
+                li {
+                    white-space: nowrap;
+                    border: none;
+                    padding: 5px 0;
+                    width: 100%;
+                    border-bottom: 1px solid #354158;
+
+                    &:hover {
+                        opacity: 0.5;
+                        background-color: #354158;
+                    }
+                }
+
+                &::after {
+                    content: "";
+                    display: block;
+                    border: 10px solid transparent;
+                    border-bottom: 10px solid #1e2b45;
+                    position: absolute;
+                    top: -19px;
+                    left: 20px;
+                }
+
+                &::before {
+                    content: "";
+                    display: block;
+                    position: absolute;
+                    top: -10%;
+                    left: 0;
+                    width: 100%;
+                    height: 10%;
+                }
+            }
+
+            &:hover .children {
+                visibility: visible;
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .active {
+            background-color: var(--theme-color);
+            border: 1px solid var(--theme-color);
+
+            a,
+            p {
+                color: #ffffff;
             }
         }
     }

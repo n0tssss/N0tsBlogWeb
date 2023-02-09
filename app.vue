@@ -10,7 +10,10 @@
     <div id="blank"></div>
     <div id="main">
         <HeaderCom></HeaderCom>
-        <NuxtPage />
+        <div id="nuxtPage">
+            <SideBarCom></SideBarCom>
+            <NuxtPage />
+        </div>
         <FooterCom></FooterCom>
     </div>
 </template>
@@ -44,7 +47,7 @@ useHead({
 });
 </script>
 
-<style scoped lang="less">
+<style lang="less">
 #blank {
     height: 5%;
 }
@@ -57,5 +60,24 @@ useHead({
     margin: 0 auto;
     box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
         rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+}
+
+#nuxtPage {
+    border-radius: 20px;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: #f3f5f7;
+    margin: 25px 20px;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+
+    > div {
+        width: 100%;
+    }
+
+    > div:nth-child(1) {
+        width: 40%;
+    }
 }
 </style>
