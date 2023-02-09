@@ -15,7 +15,7 @@
             <p class="title">我的猪</p>
             <div class="content">
                 <div id="lovexhj">
-                    <div>
+                    <div class="lovexhjImg">
                         <img
                             :src="
                                 'https://q1.qlogo.cn/g?b=qq&nk=' +
@@ -50,7 +50,6 @@ import http from "@/services/index";
  * 获取博客信息
  */
 const blogInfo = await http.configures.getBlogInfo();
-console.log("🚀 博客信息 | blogInfo", blogInfo);
 
 /**
  * 获取恋爱时间差
@@ -85,7 +84,7 @@ onMounted(() => {
 #sidebar {
     position: relative;
 
-    > div {
+    > div:not(:last-child) {
         width: 90%;
         border-radius: 20px;
         overflow: hidden;
@@ -148,9 +147,9 @@ onMounted(() => {
 }
 
 #lovexhj {
-    > div {
+    .lovexhjImg {
         display: flex;
-        justify-content: space-between;
+        justify-content: space-evenly;
         align-items: center;
 
         img {
@@ -178,7 +177,7 @@ onMounted(() => {
     background-image: linear-gradient(
         to bottom,
         #f3f5f7,
-        #d8dbe5 10% 90%,
+        #d8dbe5 50px 90%,
         #f3f5f7
     );
     box-shadow: none !important;

@@ -80,7 +80,8 @@ function isLocalLink(url: string) {
 <style scoped lang="less">
 #header {
     height: 100px;
-    background: #ffffff;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
     border-radius: 30px 30px 0 0;
     display: flex;
     justify-content: space-between;
@@ -89,6 +90,9 @@ function isLocalLink(url: string) {
     box-shadow: 0 3px 0 var(--theme-color), 0 5px 5px rgba(0, 0, 0, 0.3);
     border-radius: 30px;
     padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 1;
 }
 
 .title {

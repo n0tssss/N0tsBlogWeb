@@ -77,7 +77,8 @@ useHead({
     }
 
     > div:nth-child(1) {
-        width: 40%;
+        width: 30%;
+        min-width: 30%;
     }
 }
 </style>

@@ -10,18 +10,25 @@ import { IGetPageInfo } from "@/services/types/GetPageInfo";
 
 // 获取文章参数
 export interface IActicleList extends IGetPageInfo {
-    author?: string; // 作者（用户 ID）
-    beginTime?: Date; // 开始时间
-    classifyId?: number; // 分类 ID
-    endTime?: Date; // 结束时间
-    id?: number; // 文章 ID
-    isDraft?: boolean; // 是否是草稿
-    title?: string; // 文章标题
+    /** @prop 作者（用户 ID） */
+    author?: string;
+    /** @prop 开始时间 */
+    beginTime?: Date;
+    /** @prop 分类 ID */
+    classifyId?: number;
+    /** @prop 结束时间 */
+    endTime?: Date;
+    /** @prop 文章 ID */
+    id?: number;
+    /** @prop 是否是草稿 */
+    isDraft?: boolean;
+    /** @prop 文章标题 */
+    title?: string;
 }
 
 // 文章列表数据
 export interface IActile {
-    /** @pro 标签 */
+    /** @prop 标签 */
     articleTags: string;
     /** @prop 作者（用户 ID） */
     author: number;
@@ -45,4 +52,8 @@ export interface IActile {
     updateTime: string;
     /** @prop 浏览量 */
     views: number;
+    /** @prop 文章内容 */
+    content: string;
+    /** @prop 文章图片 */
+    imgs: Array<string>;
 }
