@@ -45,38 +45,21 @@
 
 <script setup lang="ts">
 import http from "@/services/index";
+import timeUtil from "@/utils/timeUtil";
 
 /**
  * 获取博客信息
  */
 const blogInfo = await http.configures.getBlogInfo();
 
-/**
- * 获取恋爱时间差
- */
-function getTimeDifference() {
-    const timeDom = document.querySelector(".lovexhjTime");
-    if (!timeDom) return;
-
-    setInterval(() => {
-        const now = new Date();
-        const lovexhj = new Date("2018-11-19");
-        const time = now.getTime() - lovexhj.getTime();
-        const year = Math.floor(time / (1000 * 60 * 60 * 24 * 365));
-        const day = Math.floor(
-            (time % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24)
-        );
-        const hour = Math.floor(
-            (time % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
-        );
-        const minute = Math.floor((time % (1000 * 60 * 60)) / (1000 * 60));
-        const second = Math.floor((time % (1000 * 60)) / 1000);
-        timeDom.innerHTML = `我们在一起了<br />${year}年${day}天${hour}小时${minute}分钟${second}秒`;
-    }, 1000);
-}
-
 onMounted(() => {
-    getTimeDifference();
+    timeUtil.getTimeDifference(
+        "2018-11-19",
+        document.querySelector(".lovexhjTime"),
+        "我们一起走过了",
+        "啦！",
+        true
+    );
 });
 </script>
 

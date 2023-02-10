@@ -16,30 +16,36 @@
             >
                 <div class="dot"></div>
                 <p class="title">{{ article.title }}</p>
-                <div class="img" v-if="article.imgs.length > 0">
-                    <img :src="article.imgs[0]" :alt="article.imgs[0]" />
+                <div
+                    class="img"
+                    v-if="article.images.length > 0 && article.images[0] != ''"
+                >
+                    <img :src="article.images[0]" :alt="article.images[0]" />
                 </div>
+                <p class="introduction">{{ article.introduction }}</p>
             </nuxt-link>
+            <el-pagination
+                v-if="articleList.data"
+                background
+                layout="prev, pager, next"
+                :page-count="articleList.data.totalPage"
+                :current-page="articleList.data.pageIndex"
+                @current-change="articleList.handle.refresh"
+            />
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
 import http from "@/services/index";
-import actileUtil from "@/utils/acticleUtil";
-import * as acticleType from "@/services/acticle/type";
+import * as articleType from "@/services/acticle/type";
 
 /**
  * 获取文章列表
  */
-const articleList = await http.acticle.getList();
-
-// 获取文章图片
-articleList.data?.rows.forEach((item: acticleType.IActile) => {
-    item.imgs = actileUtil.getContentImgs(item.content);
-    item.content = actileUtil.getContentText(item.content, 50);
-});
-console.log("🚀 文章列表 | articleList", articleList);
+const articleSearch = reactive<articleType.IActicleList>({});
+const articleList = await http.acticle.getList(articleSearch);
+console.log("🚀 文章列表 | articleList", articleList.data);
 </script>
 
 <style scoped lang="less">
@@ -57,6 +63,12 @@ console.log("🚀 文章列表 | articleList", articleList);
         border-radius: 20px;
         margin-bottom: 50px;
         position: relative;
+        box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.2);
+
+        &:hover {
+            transform: translateY(-10px);
+            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+        }
 
         .title {
             font-size: 1.4rem;
@@ -77,6 +89,11 @@ console.log("🚀 文章列表 | articleList", articleList);
                 width: 100%;
                 object-fit: cover;
             }
+        }
+
+        .introduction {
+            font-weight: 300;
+            margin-top: 10px;
         }
     }
 

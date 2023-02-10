@@ -13,9 +13,6 @@ export default {
      * @returns 图片数组
      */
     getContentImgs(html: string) {
-        console.log("1");
-        console.log(html);
-
         const reg = /<img.*?(?:>|\/>)/gi;
         const imgList = html.match(reg);
         const imgs: Array<string> = [];
@@ -31,9 +28,6 @@ export default {
     },
     // 获取文章内容中的文字，除去 html 标签，指定长度
     getContentText(html: string, length: number) {
-        console.log("2");
-        console.log("===========");
-
         const reg = /<[^>]+>/g;
         const text = html.replace(reg, "");
         if (text.length > length) {

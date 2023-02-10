@@ -52,8 +52,8 @@ export interface IActile {
     updateTime: string;
     /** @prop 浏览量 */
     views: number;
-    /** @prop 文章内容 */
-    content: string;
+    /** @prop 文章简介 */
+    introduction: string;
     /** @prop 文章图片 */
-    imgs: Array<string>;
+    images: Array<string>;
 }

@@ -48,6 +48,8 @@ useHead({
 </script>
 
 <style lang="less">
+@import "element-plus/dist/index.css";
+
 #blank {
     height: 5%;
 }
