@@ -22,17 +22,17 @@
 import http from "@/services/index";
 
 // 博客信息获取配置
-const blogInfo = await http.configures.getBlogInfo();
+const { data: blogInfo } = await http.configures.getBlogInfo();
 useHead({
-    title: `${blogInfo.data?.blogTitle} - ${blogInfo.data?.blogSubTitle}`,
+    title: `${blogInfo.value?.blogTitle} - ${blogInfo.value?.blogSubTitle}`,
     meta: [
         {
             name: "description",
-            content: `${blogInfo.data?.description}`
+            content: `${blogInfo.value?.description}`
         },
         {
             name: "keywords",
-            content: `${blogInfo.data?.keywords}`
+            content: `${blogInfo.value?.keywords}`
         }
     ],
     link() {
@@ -40,7 +40,7 @@ useHead({
             {
                 rel: "icon",
                 type: "image/x-icon",
-                href: `${blogInfo.data?.favicon}`
+                href: `${blogInfo.value?.favicon}`
             }
         ];
     }

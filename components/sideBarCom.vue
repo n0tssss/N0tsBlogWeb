@@ -2,13 +2,10 @@
     <div id="sidebar">
         <!-- 个人简介 -->
         <div id="me">
-            <img
-                :src="blogInfo.data?.adminHead"
-                :alt="blogInfo.data?.adminName"
-            />
+            <img :src="blogInfo?.adminHead" :alt="blogInfo?.adminName" />
             <div class="adminDescription">
-                <p class="adminName">{{ blogInfo.data?.adminName }}</p>
-                <p>{{ blogInfo.data?.adminDescription }}</p>
+                <p class="adminName">{{ blogInfo?.adminName }}</p>
+                <p>{{ blogInfo?.adminDescription }}</p>
             </div>
         </div>
         <div class="tools">
@@ -19,7 +16,7 @@
                         <img
                             :src="
                                 'https://q1.qlogo.cn/g?b=qq&nk=' +
-                                blogInfo.data?.adminQQ +
+                                blogInfo?.adminQQ +
                                 '&s=640'
                             "
                             alt="adminQQ"
@@ -28,7 +25,7 @@
                         <img
                             :src="
                                 'https://q1.qlogo.cn/g?b=qq&nk=' +
-                                blogInfo.data?.adminLoveQQ +
+                                blogInfo?.adminLoveQQ +
                                 '&s=640'
                             "
                             alt="adminLoveQQ"
@@ -50,7 +47,7 @@ import timeUtil from "@/utils/timeUtil";
 /**
  * 获取博客信息
  */
-const blogInfo = await http.configures.getBlogInfo();
+const { data: blogInfo } = await http.configures.getBlogInfo();
 
 onMounted(() => {
     timeUtil.getTimeDifference(

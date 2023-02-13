@@ -10,7 +10,7 @@
     <div id="articleBody">
         <div id="articleList">
             <nuxt-link
-                v-for="(article, index) in articleList.data?.rows"
+                v-for="(article, index) in articleList?.rows"
                 :key="index"
                 :to="article.id + '.html'"
             >
@@ -25,12 +25,12 @@
                 <p class="introduction">{{ article.introduction }}</p>
             </nuxt-link>
             <el-pagination
-                v-if="articleList.data"
+                v-if="articleList"
                 background
                 layout="prev, pager, next"
-                :page-count="articleList.data.totalPage"
-                :current-page="articleList.data.pageIndex"
-                @current-change="articleList.handle.refresh"
+                :page-count="articleList.totalSize"
+                v-model:current-page="articleSearch.pageIndex"
+                @current-change="refresh"
             />
         </div>
     </div>
@@ -43,9 +43,13 @@ import * as articleType from "@/services/acticle/type";
 /**
  * 获取文章列表
  */
-const articleSearch = reactive<articleType.IActicleList>({});
-const articleList = await http.acticle.getList(articleSearch);
-console.log("🚀 文章列表 | articleList", articleList.data);
+const articleSearch = reactive<articleType.IActicleList>({
+    pageSize: 10
+});
+const { data: articleList, refresh } = await http.acticle.getList(
+    articleSearch
+);
+console.log("🚀 文章列表 | articleList", articleList);
 </script>
 
 <style scoped lang="less">

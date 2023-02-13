@@ -9,9 +9,9 @@
 <template>
     <div id="footer">
         <div>
-            <a :href="blogInfo.data?.beianLink">{{ blogInfo.data?.beian }}</a>
+            <a :href="blogInfo?.beianLink">{{ blogInfo?.beian }}</a>
             <p>
-                <a href="/">{{ blogInfo.data?.blogTitle }}</a> © {{ year }}. All
+                <a href="/">{{ blogInfo?.blogTitle }}</a> © {{ year }}. All
                 Rights Reserved.
             </p>
             <p class="time"></p>
@@ -26,7 +26,7 @@ import timeUtil from "@/utils/timeUtil";
 /**
  * 获取博客信息
  */
-const blogInfo = await http.configures.getBlogInfo();
+const { data: blogInfo } = await http.configures.getBlogInfo();
 
 // 获取当前年份
 const year = new Date().getFullYear();

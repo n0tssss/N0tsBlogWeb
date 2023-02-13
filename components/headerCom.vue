@@ -9,14 +9,14 @@
 <template>
     <div id="header">
         <div class="title">
-            <h1>{{ blogInfo.data?.blogTitle }}</h1>
-            <p>{{ blogInfo.data?.blogSubTitle }}</p>
+            <h1>{{ blogInfo?.blogTitle }}</h1>
+            <p>{{ blogInfo?.blogSubTitle }}</p>
         </div>
         <div class="menus">
             <!-- 一级菜单 -->
             <ul>
                 <li
-                    v-for="menu in menus.data"
+                    v-for="menu in menus"
                     :key="menu.id"
                     :class="
                         route.path == menu.url || menu.url == '' ? 'active' : ''
@@ -66,11 +66,11 @@ const route = useRoute();
 /**
  * 获取博客标题
  */
-const blogInfo = await http.configures.getBlogInfo();
+const { data: blogInfo } = await http.configures.getBlogInfo();
 /**
  * 获取菜单列表
  */
-const menus = await http.menus.getList("header");
+const { data: menus } = await http.menus.getList("header");
 
 function isLocalLink(url: string) {
     return url[0] == "/";
