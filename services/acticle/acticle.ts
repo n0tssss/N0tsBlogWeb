@@ -20,5 +20,21 @@ export default {
             method: "GET",
             params
         });
+    },
+    /**
+     * 获取文章详情
+     * @param id 文章 id
+     * @param password 文章密码（可选）
+     * @returns 文章内容
+     */
+    get(id: string, password?: string) {
+        return http<type.IActile>({
+            url: "/api/pc/article/info",
+            method: "GET",
+            params: {
+                id: id.split(".")[0],
+                password
+            }
+        });
     }
 };

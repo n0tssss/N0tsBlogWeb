@@ -57,20 +57,20 @@ export default async function http<T>(config: HttpConfig) {
         onRequest({ request, options }) {
             // options.headers = options.headers || {};
             // options.headers.authorization = "...";
-            loading = ElLoading.service({
-                lock: true,
-                body: true,
-                text: "全力加载中...",
-                fullscreen: true
-            });
+            // loading = ElLoading.service({
+            //     lock: true,
+            //     body: true,
+            //     text: "全力加载中...",
+            //     fullscreen: true
+            // });
         },
         onRequestError({ request, options, error }) {},
         onResponse({ request, response, options }) {
-            if (loading) {
-                setTimeout(() => {
-                    loading.close();
-                }, loadingDelayTime);
-            }
+            // if (loading) {
+            //     setTimeout(() => {
+            //         loading.close();
+            //     }, loadingDelayTime);
+            // }
             return response._data;
         },
         onResponseError({ request, response, options }) {

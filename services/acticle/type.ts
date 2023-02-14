@@ -56,4 +56,6 @@ export interface IActile {
     introduction: string;
     /** @prop 文章图片 */
     images: Array<string>;
+    /** @prop 文章内容 */
+    content: string;
 }
