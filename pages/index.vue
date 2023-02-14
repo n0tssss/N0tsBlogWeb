@@ -28,9 +28,8 @@
                 v-if="articleList"
                 background
                 layout="prev, pager, next"
-                :page-count="articleList.totalSize"
+                :page-count="articleList.totalPage"
                 v-model:current-page="articleSearch.pageIndex"
-                @current-change="refresh"
             />
         </div>
     </div>
@@ -46,10 +45,21 @@ import * as articleType from "@/services/acticle/type";
 const articleSearch = reactive<articleType.IActicleList>({
     pageSize: 10
 });
-const { data: articleList, refresh } = await http.acticle.getList(
-    articleSearch
-);
+const { data: articleList } = await http.acticle.getList(articleSearch);
 console.log("🚀 文章列表 | articleList", articleList);
+
+/**
+ * 翻页滚到顶部
+ */
+watch(
+    () => articleSearch.pageIndex,
+    () => {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+);
 </script>
 
 <style scoped lang="less">

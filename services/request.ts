@@ -40,6 +40,7 @@ interface IResponse<T> {
 }
 
 let loading: any = null;
+const loadingDelayTime = 500;
 
 /**
  * 请求配置
@@ -49,33 +50,27 @@ let loading: any = null;
 export default async function http<T>(config: HttpConfig) {
     const appConfig = useAppConfig();
     config.url = appConfig.baseAPI + config.url;
-    const l = ElLoading.service({
-        lock: true,
-        body: true,
-        text: "全力加载中...",
-        fullscreen: true
-    });
+
     const responseData = await useFetch<IResponse<T>>(config.url, {
         ...config,
         ...config.options,
         onRequest({ request, options }) {
             // options.headers = options.headers || {};
             // options.headers.authorization = "...";
-            // loading = ElLoading.service({
-            //     lock: true,
-            //     body: true,
-            //     text: "全力加载中...",
-            //     fullscreen: true
-            // });
-            console.log(loading, "赋值");
+            loading = ElLoading.service({
+                lock: true,
+                body: true,
+                text: "全力加载中...",
+                fullscreen: true
+            });
         },
         onRequestError({ request, options, error }) {},
         onResponse({ request, response, options }) {
-            console.log("请求关闭", loading);
-            // if (loading) {
-                // loading.close();
-                // console.log(loading, "close");
-            // }
+            if (loading) {
+                setTimeout(() => {
+                    loading.close();
+                }, loadingDelayTime);
+            }
             return response._data;
         },
         onResponseError({ request, response, options }) {
@@ -84,9 +79,6 @@ export default async function http<T>(config: HttpConfig) {
             }
         }
     });
-    setTimeout(() => {
-        l?.close()
-    }, 1000);
 
     return {
         ...responseData,

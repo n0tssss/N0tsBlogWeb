@@ -13,6 +13,8 @@
 </template>
 
 <script setup lang="ts">
+import http from "@/services/index";
+
 const route = useRoute();
 
 useHead({
@@ -20,6 +22,8 @@ useHead({
     titleTemplate: "文章页面 | %s",
     meta: [{ name: "description", content: "My amazing site." }]
 });
+
+// const { data: article } = await http.acticle.get(route.params.id);
 </script>
 
 <style scoped lang="less"></style>
