@@ -20,9 +20,5 @@ export default {
             method: "GET",
             params
         });
-    },
-    /**
-     * 获取文章详情
-     */
-    get() {}
+    }
 };

@@ -51,15 +51,15 @@ console.log("🚀 文章列表 | articleList", articleList);
 /**
  * 翻页滚到顶部
  */
-watch(
-    () => articleSearch.pageIndex,
-    () => {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
-    }
-);
+// watch(
+//     () => articleSearch.pageIndex,
+//     () => {
+//         window.scrollTo({
+//             top: 0,
+//             behavior: "smooth"
+//         });
+//     }
+// );
 </script>
 
 <style scoped lang="less">
