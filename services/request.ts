@@ -6,7 +6,7 @@
  * @Mail：mail@n0ts.cn
  */
 
-import { ElLoading } from "element-plus";
+import loading from "@/utils/loading";
 
 /**
  * 请求参数
@@ -39,9 +39,6 @@ interface IResponse<T> {
     msg: string;
 }
 
-let loading: any = null;
-const loadingDelayTime = 500;
-
 /**
  * 请求配置
  * @param config 请求参数
@@ -57,20 +54,15 @@ export default async function http<T>(config: HttpConfig) {
         onRequest({ request, options }) {
             // options.headers = options.headers || {};
             // options.headers.authorization = "...";
-            // loading = ElLoading.service({
-            //     lock: true,
-            //     body: true,
-            //     text: "全力加载中...",
-            //     fullscreen: true
-            // });
+            loading.value.state = true;
         },
         onRequestError({ request, options, error }) {},
         onResponse({ request, response, options }) {
-            // if (loading) {
-            //     setTimeout(() => {
-            //         loading.close();
-            //     }, loadingDelayTime);
-            // }
+            if (loading.value.state) {
+                setTimeout(() => {
+                    loading.value.state = false;
+                }, loading.value.delay);
+            }
             return response._data;
         },
         onResponseError({ request, response, options }) {

@@ -20,6 +20,25 @@
 
 <script setup lang="ts">
 import http from "@/services/index";
+import loading from "@/utils/loading";
+import { ElLoading } from "element-plus";
+
+let loadingElement: any = null;
+watch(
+    () => loading.value.state,
+    () => {
+        if (loading.value.state) {
+            loadingElement = ElLoading.service({
+                lock: true,
+                body: true,
+                text: "全力加载中...",
+                fullscreen: true
+            });
+        } else if (loadingElement) {
+            loadingElement.close();
+        }
+    }
+);
 
 // 博客信息获取配置
 const { data: blogInfo } = await http.configures.getBlogInfo();
