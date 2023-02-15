@@ -4,8 +4,6 @@
     font-family: "Source Serif Pro", "Noto Serif SC", -apple-system,
         "SF UI Text", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei",
         sans-serif;
-    --theme-color: #5fb4f1;
-    --el-color-primary: #5fb4f1 !important;
     -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
     -webkit-tap-highlight-color: transparent;
 }
@@ -14,29 +12,29 @@ html,
 body,
 #__nuxt {
     height: 100%;
-    background-color: #e4e6ec;
+    background-color: var(--background-color-2);
 }
 
-body {
+#__nuxt {
     overflow-y: scroll;
 }
 
 /* 滚动条 */
-body::-webkit-scrollbar {
+#__nuxt::-webkit-scrollbar {
     /* 滚动条整体样式 */
     /* 高宽分别对应横竖滚动条的尺寸 */
     width: 8px;
     height: 1px;
 }
 
-body::-webkit-scrollbar-thumb {
+#__nuxt::-webkit-scrollbar-thumb {
     /* 滚动条里面小方块 */
     border-radius: 5px;
     box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
     background: var(--theme-color);
 }
 
-body::-webkit-scrollbar-track {
+#__nuxt::-webkit-scrollbar-track {
     /* 滚动条里面轨道 */
     box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
     border-radius: 5px;

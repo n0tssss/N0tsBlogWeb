@@ -43,13 +43,13 @@ onMounted(() => {
 
 <style scoped lang="less">
 #footer {
-    color: #73798e;
+    color: var(--text-color);
     font-weight: 300;
     font-size: 0.9rem;
     text-align: center;
 
     a {
-        color: #26282e;
+        color: var(--link-color);
     }
 
     > div {

@@ -22,6 +22,11 @@
 import http from "@/services/index";
 import loading from "@/utils/loading";
 import { ElLoading } from "element-plus";
+import themeUtil from "@/utils/themeUtil";
+
+onMounted(() => {
+    themeUtil("dark");
+});
 
 let loadingElement: any = null;
 watch(
@@ -77,7 +82,7 @@ useHead({
     width: 1100px;
     min-height: 95%;
     border-radius: 30px;
-    background: #ffffff;
+    background: var(--background-color-1);
     margin: 0 auto;
     box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
         rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
@@ -87,7 +92,7 @@ useHead({
     border-radius: 20px;
     padding: 20px;
     box-sizing: border-box;
-    background-color: #f3f5f7;
+    background-color: var(--background-color-2);
     margin: 25px 20px;
     display: flex;
     flex-wrap: nowrap;

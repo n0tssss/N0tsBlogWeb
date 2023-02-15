@@ -15,6 +15,8 @@
 
 <script setup lang="ts">
 import http from "@/services/index";
+import Viewer from "viewerjs";
+import "viewerjs/dist/viewer.css";
 
 const route = useRoute();
 
@@ -24,20 +26,33 @@ useHead({
     meta: [{ name: "description", content: "My amazing site." }]
 });
 
+/**
+ * 获取文章内容
+ */
 const { data: article } = await http.acticle.get(route.params.id.toString());
 console.log("🚀 文章内容 | article", article.value);
+
+onMounted(() => {
+    setTimeout(() => {
+        const dom = document.getElementById("content");
+        console.log(dom);
+        if (dom) {
+            new Viewer(dom);
+        }
+    }, 500);
+});
 </script>
 
 <style scoped lang="less">
 #contentBox {
     margin-left: 30px;
-    background-color: white;
+    color: var(--text-color);
+    background-color: var(--background-color-1);
     padding: 20px 30px;
     border-radius: 20px;
     margin-bottom: 50px;
     position: relative;
     box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.2);
-    color: #1b2b47;
 
     .dot {
         position: absolute;
@@ -45,10 +60,11 @@ console.log("🚀 文章内容 | article", article.value);
         left: 0;
         width: 10px;
         height: 10px;
-        background-color: #f3f5f7;
+        background-color: var(--background-color-2);
         transform: translateX(-50%);
         border-radius: 50%;
-        box-shadow: 0 0 0 5px var(--theme-color), 0 0 0 10px #f3f5f7;
+        box-shadow: 0 0 0 5px var(--theme-color),
+            0 0 0 10px var(--background-color-1);
 
         &::after {
             content: "";
@@ -56,8 +72,8 @@ console.log("🚀 文章内容 | article", article.value);
             width: 20px;
             height: 13px;
             border-radius: 20px 0 0;
-            border-left: 2px solid #d8dbe5;
-            border-top: 2px solid #d8dbe5;
+            border-left: 2px solid var(--background-color-1);
+            border-top: 2px solid var(--background-color-1);
             position: absolute;
             left: -27px;
             top: 5px;
@@ -74,9 +90,9 @@ console.log("🚀 文章内容 | article", article.value);
 
 /* 内容页 */
 #content {
-    background-color: var(--bg-color1);
-    color: var(--text-color1);
     padding: 10px;
+    white-space: pre-wrap;
+    word-break: break-all;
 }
 
 /* #content :deep( 编辑器样式 */
@@ -255,8 +271,8 @@ console.log("🚀 文章内容 | article", article.value);
 }
 
 #content :deep(blockquote) {
-    border-left: 4px solid var(--active-color);
-    padding: 0 15px;
+    border-left: 4px solid var(--theme-color);
+    padding: 1px 15px;
     color: #777777;
 }
 

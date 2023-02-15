@@ -69,7 +69,7 @@ onMounted(() => {
         border-radius: 20px;
         overflow: hidden;
         margin-bottom: 20px;
-        background-color: #fff;
+        background-color: var(--background-color-1);
         box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.2);
 
         &:hover {
@@ -116,6 +116,8 @@ onMounted(() => {
 }
 
 .tools {
+    color: var(--text-color);
+
     .title {
         padding: 15px 20px;
         font-weight: bold;
@@ -156,9 +158,9 @@ onMounted(() => {
     height: 100%;
     background-image: linear-gradient(
         to bottom,
-        #f3f5f7,
-        #d8dbe5 50px 90%,
-        #f3f5f7
+        var(--background-color-2),
+        var(--background-color-1) 50px 90%,
+        var(--background-color-2)
     );
     box-shadow: none !important;
 }

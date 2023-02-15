@@ -71,8 +71,8 @@ watch(
 #articleList {
     > a {
         display: block;
-        color: black;
-        background-color: white;
+        color: var(--text-color);
+        background-color: var(--background-color-1);
         padding: 20px 30px;
         border-radius: 20px;
         margin-bottom: 50px;
@@ -89,7 +89,7 @@ watch(
             font-weight: bold;
             padding-bottom: 10px;
             margin-bottom: 20px;
-            border-bottom: 1px solid #dcdfe6;
+            border-bottom: 1px solid var(--border-color);
         }
 
         .img {
@@ -117,10 +117,10 @@ watch(
         left: 0;
         width: 10px;
         height: 10px;
-        background-color: #f3f5f7;
+        background-color: var(--background-color-2);
         transform: translateX(-50%);
         border-radius: 50%;
-        box-shadow: 0 0 0 5px var(--theme-color), 0 0 0 10px #f3f5f7;
+        box-shadow: 0 0 0 5px var(--theme-color), 0 0 0 10px var(--background-color-1);
 
         &::after {
             content: "";
@@ -128,8 +128,8 @@ watch(
             width: 20px;
             height: 13px;
             border-radius: 20px 0 0;
-            border-left: 2px solid #d8dbe5;
-            border-top: 2px solid #d8dbe5;
+            border-left: 2px solid var(--background-color-1);
+            border-top: 2px solid var(--background-color-1);
             position: absolute;
             left: -27px;
             top: 5px;

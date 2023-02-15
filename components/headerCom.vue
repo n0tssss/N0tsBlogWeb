@@ -80,7 +80,7 @@ function isLocalLink(url: string) {
 <style scoped lang="less">
 #header {
     height: 100px;
-    background: rgba(255, 255, 255, 0.75);
+    background: var(--background-color-transparent);
     backdrop-filter: blur(10px);
     border-radius: 30px 30px 0 0;
     display: flex;
@@ -98,6 +98,7 @@ function isLocalLink(url: string) {
 .title {
     display: flex;
     align-items: flex-end;
+    color: var(--text-color);
 
     h1 {
         margin-right: 10px;
@@ -124,17 +125,26 @@ function isLocalLink(url: string) {
             font-weight: 500;
             cursor: pointer;
             border-radius: 10px;
-            border: 1px solid #dadada;
+            border: 1px solid var(--border-color);
             box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px;
             position: relative;
 
             &:hover {
                 color: var(--theme-color);
+                background-color: var(--theme-color);
+                border: 1px solid var(--theme-color);
+                box-shadow: rgba(0, 0, 0, 0.1) 0px 1px 2px 0px,
+                    0 0 10px var(--theme-color);
+
+                a,
+                p {
+                    color: #ffffff;
+                }
             }
 
             a,
             p {
-                color: #525252;
+                color: var(--text-color);
                 font-size: 0.9rem;
                 display: flex;
                 padding: 5px 10px;
@@ -146,22 +156,12 @@ function isLocalLink(url: string) {
                 margin-left: 3px;
             }
 
-            &:hover {
-                background-color: var(--theme-color);
-                border: 1px solid var(--theme-color);
-
-                a,
-                p {
-                    color: #ffffff;
-                }
-            }
-
             .children {
                 position: absolute;
                 background-color: #1e2b45;
                 display: flex;
                 flex-wrap: wrap;
-                padding: 10px 0;
+                padding: 5px 0;
                 top: 150%;
                 border-radius: 10px;
                 width: 150px;
@@ -180,6 +180,10 @@ function isLocalLink(url: string) {
                     &:hover {
                         opacity: 0.5;
                         background-color: #354158;
+                    }
+
+                    &:last-child {
+                        border-bottom: none;
                     }
                 }
 
