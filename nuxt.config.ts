@@ -16,5 +16,5 @@ export default defineNuxtConfig({
         // 页面过渡
         pageTransition: { name: "page", mode: "out-in" }
     },
-    css: ["@/assets/css/global.less"]
+    css: ["@/assets/css/global.less", "@/assets/css/themes.less"]
 });

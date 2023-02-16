@@ -25,7 +25,7 @@ import { ElLoading } from "element-plus";
 import themeUtil from "@/utils/themeUtil";
 
 onMounted(() => {
-    themeUtil("dark");
+    themeUtil("light");
 });
 
 let loadingElement: any = null;
