@@ -91,7 +91,6 @@ onMounted(() => {
 /* 内容页 */
 #content {
     padding: 10px;
-    white-space: pre-wrap;
     word-break: break-all;
 }
 
