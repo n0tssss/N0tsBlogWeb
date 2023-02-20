@@ -54,7 +54,7 @@ console.log("🚀 文章列表 | articleList", articleList);
 watch(
     () => articleSearch.pageIndex,
     () => {
-        window.scrollTo({
+        document.querySelector("#__nuxt")?.scrollTo({
             top: 0,
             behavior: "smooth"
         });
@@ -120,7 +120,8 @@ watch(
         background-color: var(--background-color-2);
         transform: translateX(-50%);
         border-radius: 50%;
-        box-shadow: 0 0 0 5px var(--theme-color), 0 0 0 10px var(--background-color-1);
+        box-shadow: 0 0 0 5px var(--theme-color),
+            0 0 0 10px var(--background-color-1);
 
         &::after {
             content: "";
