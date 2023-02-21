@@ -7,7 +7,7 @@
 -->
 
 <template>
-    <div id="header">
+    <div id="header" :class="{ headerShow: headerShow }">
         <div class="title">
             <h1>{{ blogInfo?.blogTitle }}</h1>
             <p>{{ blogInfo?.blogSubTitle }}</p>
@@ -72,8 +72,38 @@ const { data: blogInfo } = await http.configures.getBlogInfo();
  */
 const { data: menus } = await http.menus.getList("header");
 
+/**
+ * 是否为本地路由链接
+ */
 function isLocalLink(url: string) {
     return url[0] == "/";
+}
+
+onMounted(() => {
+    listenScroll();
+});
+
+/**
+ * 滚动条决定菜单是否隐藏
+ */
+const headerShow = ref(true);
+function listenScroll() {
+    let timeOut: NodeJS.Timeout | null = null;
+    let scrollTop = 0;
+    const dom = document.querySelector("#__nuxt");
+    dom?.addEventListener("scroll", () => {
+        if (timeOut) {
+            clearTimeout(timeOut);
+        }
+        timeOut = setTimeout(() => {
+            if (dom.scrollTop > scrollTop && dom.scrollTop > 200) {
+                headerShow.value = false;
+            } else {
+                headerShow.value = true;
+            }
+            scrollTop = dom.scrollTop;
+        }, 10);
+    });
 }
 </script>
 
@@ -93,6 +123,11 @@ function isLocalLink(url: string) {
     position: sticky;
     top: 0;
     z-index: 1;
+    transform: translateY(-100%);
+}
+
+.headerShow {
+    transform: translateY(0) !important;
 }
 
 .title {

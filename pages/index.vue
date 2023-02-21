@@ -38,6 +38,7 @@
 <script setup lang="ts">
 import http from "@/services/index";
 import * as articleType from "@/services/acticle/type";
+import pageUtil from "@/utils/pageUtil";
 
 /**
  * 获取文章列表
@@ -54,10 +55,7 @@ console.log("🚀 文章列表 | articleList", articleList);
 watch(
     () => articleSearch.pageIndex,
     () => {
-        document.querySelector("#__nuxt")?.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        pageUtil.scrollToTop();
     }
 );
 </script>

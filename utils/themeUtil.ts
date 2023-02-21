@@ -6,18 +6,27 @@
  * @Mail：mail@n0ts.cn
  */
 
-function init() {
-    let themeCache = window.localStorage.getItem("n0ts-blog-theme");
-    if (!themeCache) {
-        window.localStorage.setItem("n0ts-blog-theme", "light");
-        themeCache = "light";
-    }
-    document.documentElement.setAttribute("theme", themeCache);
-}
+const themeCache = ref<any>("");
 
-function setTheme(theme: string) {
+function setLocalStorage(theme: string) {
     window.localStorage.setItem("n0ts-blog-theme", theme);
-    init();
+    themeCache.value = theme;
 }
 
-export default setTheme;
+function load() {
+    const cache = window.localStorage.getItem("n0ts-blog-theme");
+    document.documentElement.setAttribute("theme", cache || "light");
+}
+
+function switchTheme() {
+    themeCache.value = window.localStorage.getItem("n0ts-blog-theme");
+    themeCache.value = themeCache.value === "light" ? "dark" : "light";
+    setLocalStorage(themeCache.value);
+    load();
+}
+
+export default {
+    switchTheme,
+    load,
+    themeCache
+};

@@ -245,7 +245,6 @@ function viewerInit() {
 
 function hljsInit() {
     document.querySelectorAll("pre code").forEach((el: any) => {
-        console.log(el);
         hljs.highlightElement(el);
     });
 }
@@ -576,7 +575,6 @@ function addCodeNum() {
 
 #content code {
     background-color: var(--bg-color5);
-    padding: 0 2px 0 2px;
 }
 
 #content p code {
@@ -590,7 +588,7 @@ function addCodeNum() {
 
 #content pre {
     background-color: var(--bg-color5);
-    padding: 0 20px;
+    padding: 10px 20px;
     box-sizing: border-box;
 }
 

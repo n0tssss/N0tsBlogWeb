@@ -53,7 +53,7 @@ onMounted(() => {
     }
 
     > div {
-        padding: 30px 0 50px;
+        padding: 30px 0 80px;
     }
 }
 </style>

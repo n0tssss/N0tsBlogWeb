@@ -8,13 +8,14 @@
 
 <template>
     <div id="blank"></div>
-    <div id="main">
+    <div id="main" :class="{ mainShow: pageLoad }">
         <HeaderCom></HeaderCom>
         <div id="nuxtPage">
             <SideBarCom></SideBarCom>
             <NuxtPage />
         </div>
         <FooterCom></FooterCom>
+        <SideMenuCom />
     </div>
 </template>
 
@@ -24,8 +25,11 @@ import loading from "@/utils/loading";
 import { ElLoading } from "element-plus";
 import themeUtil from "@/utils/themeUtil";
 
+const pageLoad = ref(false);
+
 onMounted(() => {
-    themeUtil("light");
+    themeUtil.load();
+    pageLoad.value = true;
 });
 
 let loadingElement: any = null;
@@ -86,6 +90,13 @@ useHead({
     margin: 0 auto;
     box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
         rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
+    transform: translateY(100px);
+    opacity: 0;
+}
+
+.mainShow {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
 }
 
 #nuxtPage {
