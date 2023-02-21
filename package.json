@@ -15,6 +15,7 @@
     "dependencies": {
         "@icon-park/vue-next": "^1.4.2",
         "@nuxtjs/style-resources": "^1.2.1",
+        "cross-env": "^7.0.3",
         "element-plus": "^2.2.29",
         "highlight.js": "^11.7.0",
         "less": "^4.1.3",
