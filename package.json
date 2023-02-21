@@ -6,7 +6,8 @@
         "generate": "nuxt generate",
         "preview": "nuxt preview",
         "postinstall": "nuxt prepare",
-        "pre": "prettier --write ."
+        "pre": "prettier --write .",
+        "start": "node .output/server/index.mjs"
     },
     "devDependencies": {
         "nuxt": "3.0.0"
