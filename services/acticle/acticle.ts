@@ -14,8 +14,8 @@ export default {
     /**
      * 获取文章列表
      */
-    getList(params?: type.IActicleList) {
-        return http<PageInfo<type.IActile>>({
+    getList(params?: type.IGetArticleList) {
+        return http<PageInfo<type.IArticle>>({
             url: "/api/pc/article",
             method: "GET",
             params
@@ -28,11 +28,16 @@ export default {
      * @returns 文章内容
      */
     get(id: string, password?: string) {
-        return http<type.IActile>({
+        id = id.split(".")[0];
+        const reg = /^[0-9]+.?[0-9]*$/;
+        const idIsNumber = reg.test(id);
+
+        return http<type.IArticle>({
             url: "/api/pc/article/info",
             method: "GET",
             params: {
-                id: id.split(".")[0],
+                id: idIsNumber ? id : null,
+                pageName: idIsNumber ? null : id,
                 password
             }
         });

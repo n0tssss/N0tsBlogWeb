@@ -9,7 +9,7 @@
 import { IGetPageInfo } from "@/services/types/GetPageInfo";
 
 // 获取文章参数
-export interface IActicleList extends IGetPageInfo {
+export interface IGetArticleList extends IGetPageInfo {
     /** @prop 作者（用户 ID） */
     author?: string;
     /** @prop 开始时间 */
@@ -27,7 +27,7 @@ export interface IActicleList extends IGetPageInfo {
 }
 
 // 文章列表数据
-export interface IActile {
+export interface IArticle {
     /** @prop 标签 */
     articleTags: string;
     /** @prop 作者（用户 ID） */

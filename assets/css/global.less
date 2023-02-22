@@ -63,7 +63,8 @@ ul {
 .menus ul li a,
 .menus ul li p,
 .menus > ul > li .children,
-.menus > ul > li .children li {
+.menus > ul > li .children li,
+#content :deep(.hljs) ol li {
     transition: all 0.1s ease-in-out;
 }
 
@@ -81,6 +82,7 @@ ul {
 #main,
 #contentBox,
 #contentBox .dot,
-#content {
+#content pre,
+code {
     transition: all 0.2s ease-in-out;
 }

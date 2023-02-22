@@ -15,6 +15,9 @@ function setLocalStorage(theme: string) {
 
 function load() {
     const cache = window.localStorage.getItem("n0ts-blog-theme");
+    if (!cache) {
+        setLocalStorage("light");
+    }
     document.documentElement.setAttribute("theme", cache || "light");
 }
 
