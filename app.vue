@@ -15,8 +15,8 @@
             <NuxtPage />
         </div>
         <FooterCom></FooterCom>
-        <SideMenuCom />
     </div>
+    <SideMenuCom />
 </template>
 
 <script setup lang="ts">
@@ -24,12 +24,17 @@ import http from "@/services/index";
 import loading from "@/utils/loading";
 import { ElLoading } from "element-plus";
 import themeUtil from "@/utils/themeUtil";
+definePageMeta({
+    middleware: ["notfound"]
+});
 
 const pageLoad = ref(false);
 
 onMounted(() => {
     themeUtil.load();
-    pageLoad.value = true;
+    setTimeout(() => {
+        pageLoad.value = true;
+    }, 300);
 });
 
 let loadingElement: any = null;
@@ -95,8 +100,18 @@ useHead({
 }
 
 .mainShow {
-    transform: translateY(0) !important;
-    opacity: 1 !important;
+    animation: mainShow 1s ease-in-out forwards;
+}
+
+@keyframes mainShow {
+    0% {
+        transform: translateY(300px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
 }
 
 #nuxtPage {

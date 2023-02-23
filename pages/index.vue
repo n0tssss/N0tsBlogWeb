@@ -43,7 +43,7 @@ import pageUtil from "@/utils/pageUtil";
 /**
  * 获取文章列表
  */
-const articleSearch = reactive<articleType.IActicleList>({
+const articleSearch = reactive<articleType.IGetArticleList>({
     pageSize: 10
 });
 const { data: articleList } = await http.acticle.getList(articleSearch);

@@ -34,10 +34,9 @@ import pageUtil from "@/utils/pageUtil";
 
 <style scoped lang="less">
 #sideMenu {
-    position: sticky;
-    left: 100%;
+    position: fixed;
+    right: 5%;
     bottom: 30%;
-    transform: translateX(100%);
     width: 50px;
     height: 0;
     font-size: 0.9rem;
@@ -45,14 +44,14 @@ import pageUtil from "@/utils/pageUtil";
     > div {
         background-color: var(--background-color-1);
         height: 50px;
-        border-radius: 0 10px 10px 0;
+        border-radius: 10px;
         margin-bottom: 10px;
         display: flex;
         justify-content: center;
         align-items: center;
         cursor: pointer;
         position: relative;
-        box-shadow: rgba(0, 0, 0, 0.1) 5px 3px 5px;
+        box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
         color: var(--text-color);
 
         &:hover {

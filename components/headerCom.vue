@@ -9,7 +9,9 @@
 <template>
     <div id="header" :class="{ headerShow: headerShow }">
         <div class="title">
-            <h1>{{ blogInfo?.blogTitle }}</h1>
+            <h1>
+                <nuxt-link to="/">{{ blogInfo?.blogTitle }}</nuxt-link>
+            </h1>
             <p>{{ blogInfo?.blogSubTitle }}</p>
         </div>
         <div class="menus">
@@ -137,6 +139,10 @@ function listenScroll() {
 
     h1 {
         margin-right: 10px;
+
+        a {
+            color: var(--text-color);
+        }
     }
 
     p {

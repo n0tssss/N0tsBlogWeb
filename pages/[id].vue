@@ -6,16 +6,11 @@
  * @Mail：mail@n0ts.cn
 -->
 <template>
-    <div id="contentBox" v-if="article">
-        <div class="dot"></div>
-        <div id="title">{{ article.title }}</div>
-        <div id="content" v-html="article.content"></div>
-    </div>
-    <div id="notFound" v-else>
-        <div class="dot"></div>
-        <div id="title">网页跑路了</div>
-        <div id="content">
-            <p>网页已跑路~</p>
+    <div>
+        <div id="contentBox" v-if="article">
+            <div class="dot"></div>
+            <div id="title">{{ article.title }}</div>
+            <div id="content" v-html="article.content"></div>
         </div>
     </div>
 </template>
@@ -27,10 +22,17 @@ import "viewerjs/dist/viewer.css";
 import hljs from "highlight.js";
 
 const route = useRoute();
+const router = useRouter();
+
+/**
+ * 获取文章内容
+ */
+const { data: article } = await http.acticle.get(route.params.id.toString());
+console.log("🚀 文章内容 | article", article.value);
 
 useHead({
     // title: "文章页面",
-    titleTemplate: "文章页面 | %s",
+    titleTemplate: `${article.value ? article.value?.title : ""} | %s`,
     meta: [{ name: "description", content: "My amazing site." }],
     link: [
         {
@@ -40,13 +42,10 @@ useHead({
     ]
 });
 
-/**
- * 获取文章内容
- */
-const { data: article } = await http.acticle.get(route.params.id.toString());
-console.log("🚀 文章内容 | article", article.value);
-
 onMounted(() => {
+    if (!article.value) {
+        return router.push("/404");
+    }
     scrollToTop();
     viewerInit();
     hljsInit();
@@ -460,5 +459,9 @@ function addCodeNum() {
     &::marker {
         color: gray;
     }
+}
+
+#content :deep(strong) {
+    display: block;
 }
 </style>

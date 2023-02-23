@@ -1,5 +1,18 @@
 <template>
     <div id="sidebar">
+        <div class="tools">
+            <div class="content">
+                <div class="search">
+                    <search theme="outline" size="20" />
+                    <input
+                        type="text"
+                        placeholder="搜点什么.."
+                        v-model="searchText"
+                        @keyup.enter="searchGo()"
+                    />
+                </div>
+            </div>
+        </div>
         <!-- 个人简介 -->
         <div id="me">
             <img :src="blogInfo?.adminHead" :alt="blogInfo?.adminName" />
@@ -43,6 +56,9 @@
 <script setup lang="ts">
 import http from "@/services/index";
 import timeUtil from "@/utils/timeUtil";
+import { Search } from "@icon-park/vue-next";
+
+const router = useRouter();
 
 /**
  * 获取博客信息
@@ -58,6 +74,13 @@ onMounted(() => {
         true
     );
 });
+
+// 搜索内容
+const searchText = ref("");
+
+function searchGo() {
+    router.push(`/search?s=${searchText.value}`);
+}
 </script>
 
 <style scoped lang="less">
@@ -125,6 +148,29 @@ onMounted(() => {
 
     .content {
         padding: 0 25px 20px;
+
+        .search {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+
+            input {
+                width: 100%;
+                border: none;
+                background-color: var(--background-color-1);
+                color: var(--text-color);
+
+                &:focus {
+                    outline: none;
+                }
+            }
+
+            .i-icon {
+                display: flex;
+                align-items: center;
+                margin-right: 5px;
+            }
+        }
     }
 }
 
