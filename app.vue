@@ -24,9 +24,6 @@ import http from "@/services/index";
 import loading from "@/utils/loading";
 import { ElLoading } from "element-plus";
 import themeUtil from "@/utils/themeUtil";
-definePageMeta({
-    middleware: ["notfound"]
-});
 
 const pageLoad = ref(false);
 

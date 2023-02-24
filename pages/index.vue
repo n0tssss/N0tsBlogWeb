@@ -65,7 +65,9 @@ watch(
     padding-left: 30px;
     box-sizing: border-box;
 }
+</style>
 
+<style lang="less">
 #articleList {
     > a {
         display: block;

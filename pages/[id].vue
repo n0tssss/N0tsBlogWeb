@@ -12,6 +12,14 @@
             <div id="title">{{ article.title }}</div>
             <div id="content" v-html="article.content"></div>
         </div>
+        <div v-else id="notFound">
+            <div class="dot"></div>
+            <div id="title">404 Not Found</div>
+            <div id="content">
+                <p>页面已跑路~</p>
+                <nuxt-link to="/">返回首页</nuxt-link>
+            </div>
+        </div>
     </div>
 </template>
 
@@ -32,7 +40,9 @@ console.log("🚀 文章内容 | article", article.value);
 
 useHead({
     // title: "文章页面",
-    titleTemplate: `${article.value ? article.value?.title : ""} | %s`,
+    titleTemplate: `${
+        article.value ? article.value?.title : "页面跑路了"
+    } | %s`,
     meta: [{ name: "description", content: "My amazing site." }],
     link: [
         {
@@ -103,18 +113,6 @@ function addCodeNum() {
 </script>
 
 <style lang="less">
-#content code,
-#content kbd,
-#content code * {
-    font-family: "Fira Code" !important;
-}
-
-.viewer-backdrop {
-    backdrop-filter: blur(5px);
-}
-</style>
-
-<style scoped lang="less">
 #contentBox,
 #notFound {
     margin-left: 30px;
@@ -151,7 +149,22 @@ function addCodeNum() {
             top: 5px;
         }
     }
+}
 
+#content code,
+#content kbd,
+#content code * {
+    font-family: "Fira Code" !important;
+}
+
+.viewer-backdrop {
+    backdrop-filter: blur(5px);
+}
+</style>
+
+<style scoped lang="less">
+#contentBox,
+#notFound {
     #title {
         font-size: 2rem;
         font-weight: bold;
