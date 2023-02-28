@@ -7,7 +7,7 @@
  */
 
 let loading = ref({
-    delay: 300,
+    delay: 0,
     state: false
 });
 export default loading;

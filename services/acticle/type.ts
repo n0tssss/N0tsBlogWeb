@@ -15,7 +15,7 @@ export interface IGetArticleList extends IGetPageInfo {
     /** @prop 开始时间 */
     beginTime?: Date;
     /** @prop 分类 ID */
-    classifyId?: number;
+    classifyAlias?: string;
     /** @prop 结束时间 */
     endTime?: Date;
     /** @prop 文章 ID */

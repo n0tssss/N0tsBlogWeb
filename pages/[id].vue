@@ -28,6 +28,7 @@ import http from "@/services/index";
 import Viewer from "viewerjs";
 import "viewerjs/dist/viewer.css";
 import hljs from "highlight.js";
+import * as commentType from "@/services/comments/type";
 
 const route = useRoute();
 const router = useRouter();
@@ -59,6 +60,9 @@ onMounted(() => {
     scrollToTop();
     viewerInit();
     hljsInit();
+    setTimeout(() => {
+        getComment();
+    }, 0);
 });
 
 /**
@@ -109,6 +113,15 @@ function addCodeNum() {
         // let l = e[i].querySelectorAll("ol li");
         // l[l.length - 1].remove();
     }
+}
+
+const commentSearch = reactive<commentType.IGetComments>({
+    articleId: 0
+});
+async function getComment() {
+    commentSearch.articleId = Number(article.value?.id);
+    const { data } = await http.comments.get(commentSearch);
+    console.log("🚀 评论数据 | data:", data);
 }
 </script>
 

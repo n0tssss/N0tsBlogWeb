@@ -9,9 +9,11 @@
 import acticle from "./acticle/acticle";
 import configures from "./configures/configures";
 import menus from "./menus/menus";
+import comments from "./comments/comments";
 
 export default {
     acticle,
     configures,
-    menus
+    menus,
+    comments
 };
