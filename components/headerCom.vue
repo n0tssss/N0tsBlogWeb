@@ -214,13 +214,11 @@ function listenScroll() {
                 li {
                     white-space: nowrap;
                     border: none;
-                    padding: 5px 0;
                     width: 100%;
                     border-bottom: 1px solid #354158;
 
                     &:hover {
                         opacity: 0.5;
-                        background-color: #354158;
                     }
 
                     &:last-child {
