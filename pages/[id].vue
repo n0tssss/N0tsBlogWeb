@@ -44,7 +44,7 @@ useHead({
     titleTemplate: `${
         article.value ? article.value?.title : "页面跑路了"
     } | %s`,
-    meta: [{ name: "description", content: "My amazing site." }],
+    // meta: [{ name: "description", content: "My amazing site." }],
     link: [
         {
             rel: "stylesheet",
@@ -204,7 +204,7 @@ async function getComment() {
     width: 0;
     height: 2px;
     position: absolute;
-    bottom: -3px;
+    bottom: 0px;
     left: 50%;
     background-color: #4183c4;
     transform: translateX(-50%);

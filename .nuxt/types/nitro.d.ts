@@ -2,10 +2,16 @@
 declare module 'nitropack' {
   type Awaited<T> = T extends PromiseLike<infer U> ? Awaited<U> : T
   interface InternalApi {
-    '/__nuxt_error': Awaited<ReturnType<typeof import('../../node_modules/nuxt/dist/core/runtime/nitro/renderer').default>>
+    '/__nuxt_error': {
+      'default': Awaited<ReturnType<typeof import('../../node_modules/nuxt/dist/core/runtime/nitro/renderer').default>>
+    }
   }
 }
 declare global {
+  const __buildAssetsURL: typeof import('/Users/n0ts/Projects/nuts-blog-web/node_modules/nuxt/dist/core/runtime/nitro/paths')['buildAssetsURL']
+  const __publicAssetsURL: typeof import('/Users/n0ts/Projects/nuts-blog-web/node_modules/nuxt/dist/core/runtime/nitro/paths')['publicAssetsURL']
+  const appendCorsHeaders: typeof import('h3')['appendCorsHeaders']
+  const appendCorsPreflightHeaders: typeof import('h3')['appendCorsPreflightHeaders']
   const appendHeader: typeof import('h3')['appendHeader']
   const appendHeaders: typeof import('h3')['appendHeaders']
   const appendResponseHeader: typeof import('h3')['appendResponseHeader']
@@ -51,10 +57,13 @@ declare global {
   const getRouterParams: typeof import('h3')['getRouterParams']
   const getSession: typeof import('h3')['getSession']
   const handleCacheHeaders: typeof import('h3')['handleCacheHeaders']
+  const handleCors: typeof import('h3')['handleCors']
+  const isCorsOriginAllowed: typeof import('h3')['isCorsOriginAllowed']
   const isError: typeof import('h3')['isError']
   const isEvent: typeof import('h3')['isEvent']
   const isEventHandler: typeof import('h3')['isEventHandler']
   const isMethod: typeof import('h3')['isMethod']
+  const isPreflightRequest: typeof import('h3')['isPreflightRequest']
   const isStream: typeof import('h3')['isStream']
   const lazyEventHandler: typeof import('h3')['lazyEventHandler']
   const nitroPlugin: typeof import('/Users/n0ts/Projects/nuts-blog-web/node_modules/nitropack/dist/runtime')['nitroPlugin']
