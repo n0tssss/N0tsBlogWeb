@@ -15,7 +15,7 @@ export default {
      * 获取文章下评论列表
      */
     get(params: type.IGetComments) {
-        return http<Array<type.IComment>>({
+        return http<PageInfo<type.IComment>>({
             url: "/api/pc/comment",
             method: "GET",
             params

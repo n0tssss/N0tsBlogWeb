@@ -11,6 +11,11 @@
             <div class="dot"></div>
             <div id="title">{{ article.title }}</div>
             <div id="content" v-html="article.content"></div>
+            <div id="comments" v-if="comments">
+                <p class="totals">
+                    <span>{{ comments.totalSize }}</span>条评论
+                </p>
+            </div>
         </div>
         <div v-else id="notFound">
             <div class="dot"></div>
@@ -115,13 +120,18 @@ function addCodeNum() {
     }
 }
 
+/**
+ * 获取评论数据
+ */
 const commentSearch = reactive<commentType.IGetComments>({
     articleId: 0
 });
+const comments = ref();
 async function getComment() {
     commentSearch.articleId = Number(article.value?.id);
     const { data } = await http.comments.get(commentSearch);
-    console.log("🚀 评论数据 | data:", data);
+    comments.value = data.value;
+    console.log("🚀 评论数据 | comments:", comments.value);
 }
 </script>
 
@@ -489,5 +499,24 @@ async function getComment() {
 
 #content :deep(strong) {
     display: block;
+}
+
+#comments {
+    margin: 50px 0;
+
+    .totals {
+        padding: 10px 15px;
+        border-radius: 10px;
+        background-color: #e3e5ec;
+        display: inline;
+        font-weight: bold;
+
+        span {
+            background-color: white;
+            border-radius: 3px;
+            padding: 0 5px;
+            margin: 0 3px;
+        }
+    }
 }
 </style>
