@@ -12,9 +12,33 @@
             <div id="title">{{ article.title }}</div>
             <div id="content" v-html="article.content"></div>
             <div id="comments" v-if="comments">
-                <p class="totals">
-                    <span>{{ comments.totalSize }}</span>条评论
-                </p>
+                <div class="totals">
+                    <Comment size="18" />
+                    评论
+                    <span class="num">{{ comments.totalSize }}</span>
+                </div>
+                <div class="list">
+                    <div v-for="(item, index) in comments.rows" :key="index">
+                        <div class="avatar">
+                            <img
+                                :src="item.url"
+                                :alt="item.nickName"
+                                @error="imgError"
+                            />
+                        </div>
+                        <div class="info">
+                            <div>
+                                <span class="nickname">{{
+                                    item.nickName
+                                }}</span>
+                                <span class="time">
+                                    {{ item.createTime }}
+                                </span>
+                            </div>
+                            <div class="content">{{ item.content }}</div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
         <div v-else id="notFound">
@@ -34,6 +58,7 @@ import Viewer from "viewerjs";
 import "viewerjs/dist/viewer.css";
 import hljs from "highlight.js";
 import * as commentType from "@/services/comments/type";
+import { Comment } from "@icon-park/vue-next";
 
 const route = useRoute();
 const router = useRouter();
@@ -132,6 +157,19 @@ async function getComment() {
     const { data } = await http.comments.get(commentSearch);
     comments.value = data.value;
     console.log("🚀 评论数据 | comments:", comments.value);
+}
+
+/**
+ * 没有头像处理
+ */
+function imgError(e: Event) {
+    const img = e.target as HTMLElement;
+    img.setAttribute(
+        "src",
+        `https://ui-avatars.com/api/?font-size=0.33&background=74B3EC&color=fff&name=${img
+            .getAttribute("alt")
+            ?.replaceAll(" ", "+")}`
+    );
 }
 </script>
 
@@ -502,20 +540,69 @@ async function getComment() {
 }
 
 #comments {
-    margin: 50px 0;
+    margin: 100px 0 30px;
 
     .totals {
-        padding: 10px 15px;
+        padding: 10px 15px 8px;
         border-radius: 10px;
-        background-color: #e3e5ec;
-        display: inline;
+        background-color: var(--background-color-2);
+        display: inline-block;
         font-weight: bold;
+        font-size: 0.9rem;
+        margin-bottom: 20px;
 
-        span {
-            background-color: white;
+        .num {
+            background-color: var(--background-color-1);
             border-radius: 3px;
             padding: 0 5px;
             margin: 0 3px;
+        }
+
+        .i-icon {
+            float: left;
+            padding: 2px 5px 0 0;
+        }
+    }
+
+    .list {
+        padding-left: 10px;
+
+        > div {
+            display: flex;
+            margin-bottom: 30px;
+
+            .avatar {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                margin-right: 10px;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    border-radius: 50%;
+                    object-fit: cover;
+                }
+            }
+
+            .info {
+                font-size: 13px;
+
+                .nickname {
+                    font-weight: bold;
+                    margin-right: 10px;
+                }
+
+                .time {
+                    color: #999;
+                }
+
+                .content {
+                    margin-top: 3;
+                    font-size: 14px;
+                    line-height: 1.5;
+                }
+            }
         }
     }
 }
