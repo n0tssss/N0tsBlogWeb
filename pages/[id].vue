@@ -19,26 +19,70 @@
                 </div>
                 <div class="list">
                     <div v-for="(item, index) in comments.rows" :key="index">
-                        <div class="avatar">
-                            <img
-                                :src="item.url"
-                                :alt="item.nickName"
-                                @error="imgError"
-                            />
-                        </div>
-                        <div class="info">
-                            <div>
-                                <span class="nickname">{{
-                                    item.nickName
-                                }}</span>
-                                <span class="time">
-                                    {{ item.createTime }}
-                                </span>
+                        <div>
+                            <div class="avatar">
+                                <img
+                                    :src="
+                                        item.headImage
+                                            ? item.headImage
+                                            : gravatar(item.email)
+                                    "
+                                    :alt="item.nickName"
+                                    @error="imgError"
+                                />
                             </div>
-                            <div class="content">{{ item.content }}</div>
+                            <div class="info">
+                                <div>
+                                    <span class="nickname">{{
+                                        item.nickName
+                                    }}</span>
+                                    <span class="time" v-date>
+                                        {{ item.createTime }}
+                                    </span>
+                                </div>
+                                <div class="content">{{ item.content }}</div>
+                            </div>
+                        </div>
+                        <div
+                            class="children"
+                            v-for="(item2, index2) in item.children"
+                            :key="index2"
+                        >
+                            <div class="avatar">
+                                <img
+                                    :src="
+                                        item2.headImage
+                                            ? item2.headImage
+                                            : gravatar(item2.email)
+                                    "
+                                    :alt="item2.nickName"
+                                    @error="imgError(item.nickName)"
+                                />
+                            </div>
+                            <div class="info">
+                                <div>
+                                    <span class="nickname">{{
+                                        item2.nickName
+                                    }}</span>
+                                    <span class="time" v-date>
+                                        {{ item2.createTime }}
+                                    </span>
+                                </div>
+                                <div class="content">{{ item2.content }}</div>
+                            </div>
                         </div>
                     </div>
                 </div>
+                <el-pagination
+                    v-if="comments"
+                    background
+                    layout="prev, pager, next, total"
+                    :page-count="comments.totalPage"
+                    :total="comments.totalSize"
+                    v-model:current-page="commentSearch.pageIndex"
+                    small
+                    @current-change="getComment"
+                />
             </div>
         </div>
         <div v-else id="notFound">
@@ -59,6 +103,8 @@ import "viewerjs/dist/viewer.css";
 import hljs from "highlight.js";
 import * as commentType from "@/services/comments/type";
 import { Comment } from "@icon-park/vue-next";
+import md5 from "md5";
+import pageUtil from "@/utils/pageUtil";
 
 const route = useRoute();
 const router = useRouter();
@@ -154,9 +200,18 @@ const commentSearch = reactive<commentType.IGetComments>({
 const comments = ref();
 async function getComment() {
     commentSearch.articleId = Number(article.value?.id);
-    const { data } = await http.comments.get(commentSearch);
+    const { data } = await http.comments.get(
+        JSON.parse(JSON.stringify(commentSearch))
+    );
     comments.value = data.value;
     console.log("🚀 评论数据 | comments:", comments.value);
+}
+
+function getCommentAndScoll() {
+    const dom = document.querySelector("#comments");
+    if (dom) {
+    }
+    getComment();
 }
 
 /**
@@ -170,6 +225,13 @@ function imgError(e: Event) {
             .getAttribute("alt")
             ?.replaceAll(" ", "+")}`
     );
+}
+
+/**
+ * Gravatar 头像
+ */
+function gravatar(mail: string) {
+    return `https://cdn.v2ex.com/gravatar/${md5(mail)}?d=robohash`;
 }
 </script>
 
@@ -567,41 +629,49 @@ function imgError(e: Event) {
     .list {
         padding-left: 10px;
 
-        > div {
+        > div > div {
             display: flex;
+        }
+
+        > div {
             margin-bottom: 30px;
+        }
 
-            .avatar {
-                width: 40px;
-                height: 40px;
+        .children {
+            margin-left: 50px;
+            margin-top: 15px;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+
+            img {
+                width: 100%;
+                height: 100%;
                 border-radius: 50%;
-                margin-right: 10px;
+                object-fit: cover;
+            }
+        }
 
-                img {
-                    width: 100%;
-                    height: 100%;
-                    border-radius: 50%;
-                    object-fit: cover;
-                }
+        .info {
+            font-size: 13px;
+
+            .nickname {
+                font-weight: bold;
+                margin-right: 10px;
             }
 
-            .info {
-                font-size: 13px;
+            .time {
+                color: #999;
+            }
 
-                .nickname {
-                    font-weight: bold;
-                    margin-right: 10px;
-                }
-
-                .time {
-                    color: #999;
-                }
-
-                .content {
-                    margin-top: 3;
-                    font-size: 14px;
-                    line-height: 1.5;
-                }
+            .content {
+                margin-top: 3;
+                font-size: 14px;
+                line-height: 1.5;
             }
         }
     }

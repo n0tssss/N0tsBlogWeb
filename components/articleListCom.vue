@@ -38,8 +38,9 @@
         <el-pagination
             v-if="articleList"
             background
-            layout="prev, pager, next"
+            layout="prev, pager, next, total"
             :page-count="articleList.totalPage"
+            :total="articleList.totalSize"
             v-model:current-page="articleSearch.pageIndex"
         />
     </div>
