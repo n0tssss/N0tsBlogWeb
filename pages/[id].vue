@@ -17,6 +17,64 @@
                     评论
                     <span class="num">{{ comments.totalSize }}</span>
                 </div>
+                <div class="reply">
+                    <div>
+                        <div :class="{ error: replyRule.content.trigger }">
+                            <p>
+                                评论 <span>*</span>
+                                <span v-if="replyRule.content.trigger">{{
+                                    replyRule.content.tip
+                                }}</span>
+                            </p>
+                            <textarea
+                                rows="4"
+                                placeholder="吐槽一下？"
+                                v-model="replyData.content"
+                            ></textarea>
+                        </div>
+                    </div>
+                    <div>
+                        <div :class="{ error: replyRule.nickName.trigger }">
+                            <p>
+                                昵称 <span>*</span>
+                                <span v-if="replyRule.nickName.trigger">{{
+                                    replyRule.nickName.tip
+                                }}</span>
+                            </p>
+                            <input
+                                type="text"
+                                placeholder="尊姓大名？"
+                                v-model="replyData.nickName"
+                            />
+                        </div>
+                        <div :class="{ error: replyRule.email.trigger }">
+                            <p>
+                                邮箱 <span>*</span>
+                                <span v-if="replyRule.email.trigger">{{
+                                    replyRule.email.tip
+                                }}</span>
+                            </p>
+                            <input
+                                type="text"
+                                placeholder="方便回复您的信息"
+                                v-model="replyData.email"
+                            />
+                        </div>
+                    </div>
+                    <div>
+                        <div>
+                            <p>网站</p>
+                            <input
+                                type="text"
+                                placeholder="例：https://blog.n0ts.cn"
+                                v-model="replyData.url"
+                            />
+                        </div>
+                    </div>
+                    <div>
+                        <div class="submit" @click="sendComment">评论！</div>
+                    </div>
+                </div>
                 <div class="list">
                     <div v-for="(item, index) in comments.rows" :key="index">
                         <div>
@@ -68,7 +126,17 @@
                                         {{ item2.createTime }}
                                     </span>
                                 </div>
-                                <div class="content">{{ item2.content }}</div>
+                                <div class="content">
+                                    <span
+                                        class="parent"
+                                        v-if="
+                                            item2.parentName != item2.nickName
+                                        "
+                                        >回复
+                                        <span>@{{ item2.parentName }}</span
+                                        >：</span
+                                    >{{ item2.content }}
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -81,7 +149,7 @@
                     :total="comments.totalSize"
                     v-model:current-page="commentSearch.pageIndex"
                     small
-                    @current-change="getComment"
+                    @current-change="getCommentAndScollTo"
                 />
             </div>
         </div>
@@ -105,6 +173,7 @@ import * as commentType from "@/services/comments/type";
 import { Comment } from "@icon-park/vue-next";
 import md5 from "md5";
 import pageUtil from "@/utils/pageUtil";
+import { ElNotification } from "element-plus";
 
 const route = useRoute();
 const router = useRouter();
@@ -195,7 +264,8 @@ function addCodeNum() {
  * 获取评论数据
  */
 const commentSearch = reactive<commentType.IGetComments>({
-    articleId: 0
+    articleId: 0,
+    pageSize: 10
 });
 const comments = ref();
 async function getComment() {
@@ -207,11 +277,12 @@ async function getComment() {
     console.log("🚀 评论数据 | comments:", comments.value);
 }
 
-function getCommentAndScoll() {
-    const dom = document.querySelector("#comments");
-    if (dom) {
-    }
-    getComment();
+/**
+ * 评论翻页滚动
+ */
+async function getCommentAndScollTo() {
+    await getComment();
+    pageUtil.scrollToDom(document.querySelector("#comments"), 150);
 }
 
 /**
@@ -231,7 +302,46 @@ function imgError(e: Event) {
  * Gravatar 头像
  */
 function gravatar(mail: string) {
-    return `https://cdn.v2ex.com/gravatar/${md5(mail)}?d=robohash`;
+    return `https://gravatar.loli.net/avatar/${md5(mail)}?d=robohash`;
+}
+
+// 评论数据
+const replyData = reactive({
+    articleId: article.value.id,
+    commentId: 0,
+    content: "这是一条评论",
+    email: "nutssss@qq.com",
+    nickName: "xiaoming",
+    password: "",
+    url: ""
+});
+const replyRule = reactive({
+    content: {
+        tip: "请填写评论内容",
+        trigger: false
+    },
+    email: {
+        tip: "请填写邮箱",
+        trigger: false
+    },
+    nickName: {
+        tip: "请填写昵称",
+        trigger: false
+    }
+});
+
+/**
+ * 发送评论
+ */
+async function sendComment() {
+    replyRule.content.trigger = !Boolean(replyData.content);
+    replyRule.email.trigger = !Boolean(replyData.email);
+    replyRule.nickName.trigger = !Boolean(replyData.nickName);
+
+    if (!replyData.content || !replyData.email || !replyData.nickName) return;
+    await http.comments.send(replyData);
+    await getCommentAndScollTo();
+    ElNotification.success("评论成功");
 }
 </script>
 
@@ -336,8 +446,9 @@ function gravatar(mail: string) {
     -o-border-radius: 5px;
     margin: 10px 0;
     cursor: pointer;
-    max-width: 100%;
+    max-width: 100% !important;
     max-height: 400px;
+    object-fit: cover;
 }
 
 #content :deep(img):hover {
@@ -611,7 +722,7 @@ function gravatar(mail: string) {
         display: inline-block;
         font-weight: bold;
         font-size: 0.9rem;
-        margin-bottom: 20px;
+        margin-bottom: 30px;
 
         .num {
             background-color: var(--background-color-1);
@@ -626,6 +737,106 @@ function gravatar(mail: string) {
         }
     }
 
+    .reply {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        border-radius: 10px;
+        margin-bottom: 30px;
+
+        > div {
+            width: 100%;
+            display: flex;
+            justify-content: start;
+            margin-bottom: 15px;
+
+            > div {
+                width: 100%;
+                margin-left: 20px;
+
+                > p {
+                    > span {
+                        color: red;
+                    }
+                }
+
+                &:first-of-type {
+                    margin-left: 0;
+                }
+            }
+
+            textarea,
+            input {
+                width: 100%;
+                outline: none;
+                border: none;
+                background-color: var(--background-color-2);
+                color: var(--text-color1);
+                padding: 10px 15px;
+                box-sizing: border-box;
+                border-radius: 5px;
+                border: 1px solid var(--background-color-2);
+
+                &:focus {
+                    box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px inset,
+                        rgba(60, 64, 67, 0.15) 0px 1px 3px 1px inset;
+                }
+            }
+
+            .error {
+                animation: error 0.5s linear forwards;
+
+                textarea,
+                input {
+                    border: 1px solid red;
+                }
+
+                > p {
+                    > span:last-of-type {
+                        float: right;
+                        transform: scale(0.9);
+                    }
+                }
+
+                @keyframes error {
+                    0% {
+                        transform: translateX(0);
+                    }
+                    20% {
+                        transform: translateX(10px);
+                    }
+                    40% {
+                        transform: translateX(-10px);
+                    }
+                    60% {
+                        transform: translateX(10px);
+                    }
+                    80% {
+                        transform: translateX(-10px);
+                    }
+                    100% {
+                        transform: translateX(0);
+                    }
+                }
+            }
+
+            .submit {
+                background-color: var(--theme-color);
+                color: white;
+                padding: 10px 30px;
+                display: inline-block;
+                width: auto;
+                border-radius: 5px;
+                cursor: pointer;
+                user-select: none;
+
+                &:hover {
+                    opacity: 0.8;
+                }
+            }
+        }
+    }
+
     .list {
         padding-left: 10px;
 
@@ -634,7 +845,32 @@ function gravatar(mail: string) {
         }
 
         > div {
-            margin-bottom: 30px;
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+            position: relative;
+
+            &::after {
+                content: "";
+                display: block;
+                width: 100%;
+                height: 1px;
+                background-image: linear-gradient(
+                    to left,
+                    var(--background-color-1),
+                    var(--background-color-2) 20% 80%,
+                    var(--background-color-1)
+                );
+                position: absolute;
+                left: 50%;
+                bottom: 0;
+                transform: translateX(-50%);
+            }
+        }
+
+        > div:last-of-type {
+            &::after {
+                display: none;
+            }
         }
 
         .children {
@@ -643,6 +879,7 @@ function gravatar(mail: string) {
         }
 
         .avatar {
+            min-width: 40px;
             width: 40px;
             height: 40px;
             border-radius: 50%;
@@ -661,7 +898,11 @@ function gravatar(mail: string) {
 
             .nickname {
                 font-weight: bold;
-                margin-right: 10px;
+                margin-right: 5px;
+            }
+
+            .parent {
+                margin-right: 5px;
             }
 
             .time {
@@ -669,9 +910,22 @@ function gravatar(mail: string) {
             }
 
             .content {
-                margin-top: 3;
+                margin-top: 3px;
                 font-size: 14px;
                 line-height: 1.5;
+                white-space: pre-wrap;
+                word-break: break-all;
+
+                .parent {
+                    span {
+                        color: #008ac5;
+                        cursor: pointer;
+
+                        &:hover {
+                            opacity: 0.8;
+                        }
+                    }
+                }
             }
         }
     }

@@ -25,3 +25,20 @@ export interface IComment {
     /** @prop 子评论数据 */
     children: Array<IComment>;
 }
+
+export interface ISendComment {
+    /** @prop 文章 ID */
+    articleId: number;
+    /** @prop 回复评论 ID（没有则为评论文章） */
+    commentId?: number;
+    /** @prop 评论内容 */
+    content: string;
+    /** @prop 访客邮箱 */
+    email: string;
+    /** @prop 访客名称 */
+    nickName: string;
+    /** @prop 文章密码 */
+    password?: string;
+    /** @prop 访客网站地址 */
+    url: string;
+}

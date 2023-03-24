@@ -9,6 +9,7 @@
 import http from "@/services/request";
 import * as type from "./type";
 import PageInfo from "@/services/types/PageInfo";
+const url = "/api/pc/comment";
 
 export default {
     /**
@@ -16,9 +17,21 @@ export default {
      */
     get(params: type.IGetComments) {
         return http<PageInfo<type.IComment>>({
-            url: "/api/pc/comment",
+            url,
             method: "GET",
             params
+        });
+    },
+    /**
+     * 评论
+     * @param body 评论内容
+     * @returns 评论结果
+     */
+    send(body: type.ISendComment) {
+        return http({
+            url,
+            method: "POST",
+            body
         });
     }
 };
