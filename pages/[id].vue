@@ -302,16 +302,16 @@ function imgError(e: Event) {
  * Gravatar 头像
  */
 function gravatar(mail: string) {
-    return `https://gravatar.loli.net/avatar/${md5(mail)}?d=robohash`;
+    return `https://sdn.geekzu.org/avatar/${md5(mail)}?d=robohash`;
 }
 
 // 评论数据
 const replyData = reactive({
     articleId: article.value.id,
     commentId: 0,
-    content: "这是一条评论",
-    email: "nutssss@qq.com",
-    nickName: "xiaoming",
+    content: "",
+    email: "",
+    nickName: "",
     password: "",
     url: ""
 });
@@ -342,6 +342,14 @@ async function sendComment() {
     await http.comments.send(replyData);
     await getCommentAndScollTo();
     ElNotification.success("评论成功");
+    reloadComment();
+}
+
+function reloadComment() {
+    replyData.content = "";
+    replyData.email = "";
+    replyData.nickName = "";
+    replyData.url = "";
 }
 </script>
 
@@ -747,7 +755,7 @@ async function sendComment() {
         > div {
             width: 100%;
             display: flex;
-            justify-content: start;
+            justify-content: flex-start;
             margin-bottom: 15px;
 
             > div {
