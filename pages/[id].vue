@@ -307,7 +307,7 @@ function gravatar(mail: string) {
 
 // 评论数据
 const replyData = reactive({
-    articleId: article.value.id,
+    articleId: article.value?.id,
     commentId: 0,
     content: "",
     email: "",
@@ -338,11 +338,11 @@ async function sendComment() {
     replyRule.email.trigger = !Boolean(replyData.email);
     replyRule.nickName.trigger = !Boolean(replyData.nickName);
 
-    if (!replyData.content || !replyData.email || !replyData.nickName) return;
-    await http.comments.send(replyData);
+    // if (!replyData.content || !replyData.email || !replyData.nickName) return;
+    await http.comments.send(JSON.parse(JSON.stringify(replyData)));
+    reloadComment();
     await getCommentAndScollTo();
     ElNotification.success("评论成功");
-    reloadComment();
 }
 
 function reloadComment() {

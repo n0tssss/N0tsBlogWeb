@@ -23,7 +23,7 @@ interface IUseFetchOptions {
 
 interface HttpConfig {
     url: string;
-    method: "GET" | "POST" | "PUT" | "DELETE";
+    // method: "GET" | "POST" | "PUT" | "DELETE";
     params?: any;
     body?: any;
     options?: IUseFetchOptions;
