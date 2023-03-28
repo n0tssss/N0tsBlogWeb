@@ -29,7 +29,12 @@ export interface IGetArticleList extends IGetPageInfo {
 // 文章列表数据
 export interface IArticle {
     /** @prop 标签 */
-    articleTags: string;
+    articleTags: Array<{
+        articleId: number;
+        id: number;
+        name: string;
+        alias: string;
+    }>;
     /** @prop 作者（用户 ID） */
     author: number;
     /** @prop 作者名字 */

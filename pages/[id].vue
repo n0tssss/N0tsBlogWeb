@@ -21,10 +21,18 @@
                     <div>
                         <div :class="{ error: replyRule.content.trigger }">
                             <p>
-                                评论 <span>*</span>
-                                <span v-if="replyRule.content.trigger">{{
-                                    replyRule.content.tip
-                                }}</span>
+                                <span v-if="replyData.commentId == 0">内容</span
+                                ><span v-else
+                                    >回复 @{{
+                                        replyData.replyData.nickName
+                                    }}</span
+                                >
+                                <span class="red"> *</span>
+                                <span
+                                    v-if="replyRule.content.trigger"
+                                    class="red"
+                                    >{{ replyRule.content.tip }}</span
+                                >
                             </p>
                             <textarea
                                 rows="4"
@@ -36,10 +44,12 @@
                     <div>
                         <div :class="{ error: replyRule.nickName.trigger }">
                             <p>
-                                昵称 <span>*</span>
-                                <span v-if="replyRule.nickName.trigger">{{
-                                    replyRule.nickName.tip
-                                }}</span>
+                                <span>昵称</span><span class="red"> *</span>
+                                <span
+                                    v-if="replyRule.nickName.trigger"
+                                    class="red"
+                                    >{{ replyRule.nickName.tip }}</span
+                                >
                             </p>
                             <input
                                 type="text"
@@ -49,10 +59,12 @@
                         </div>
                         <div :class="{ error: replyRule.email.trigger }">
                             <p>
-                                邮箱 <span>*</span>
-                                <span v-if="replyRule.email.trigger">{{
-                                    replyRule.email.tip
-                                }}</span>
+                                <span>邮箱</span><span class="red"> *</span>
+                                <span
+                                    v-if="replyRule.email.trigger"
+                                    class="red"
+                                    >{{ replyRule.email.tip }}</span
+                                >
                             </p>
                             <input
                                 type="text"
@@ -72,7 +84,19 @@
                         </div>
                     </div>
                     <div>
-                        <div class="submit" @click="sendComment">评论！</div>
+                        <div class="submit" @click="sendComment">
+                            <span v-if="replyData.commentId == 0">发送</span
+                            ><span v-else
+                                >回复 @{{ replyData.replyData.nickName }}</span
+                            >
+                        </div>
+                        <div
+                            class="submit closeReply"
+                            @click="cancelReply"
+                            v-if="replyData.commentId != 0"
+                        >
+                            取消回复
+                        </div>
                     </div>
                 </div>
                 <div class="list">
@@ -99,6 +123,10 @@
                                     </span>
                                 </div>
                                 <div class="content">{{ item.content }}</div>
+                            </div>
+                            <div class="replyBtn" @click="selectReply(item)">
+                                回复
+                                <p>@{{ item.nickName }}</p>
                             </div>
                         </div>
                         <div
@@ -138,6 +166,10 @@
                                     >{{ item2.content }}
                                 </div>
                             </div>
+                            <div class="replyBtn" @click="selectReply(item2)">
+                                回复
+                                <p>@{{ item2.nickName }}</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -174,6 +206,7 @@ import { Comment } from "@icon-park/vue-next";
 import md5 from "md5";
 import pageUtil from "@/utils/pageUtil";
 import { ElNotification } from "element-plus";
+import * as commentTypes from "@/services/comments/type";
 
 const route = useRoute();
 const router = useRouter();
@@ -184,19 +217,23 @@ const router = useRouter();
 const article = await http.acticle.get(route.params.id.toString());
 console.log("🚀 文章内容 | article", article);
 
-// useHead({
-//     // title: "文章页面",
-//     titleTemplate: `${
-//         article.value ? article.value?.title : "页面跑路了"
-//     } | %s`,
-//     // meta: [{ name: "description", content: "My amazing site." }],
-//     link: [
-//         {
-//             rel: "stylesheet",
-//             href: "https://cdn.bootcdn.net/ajax/libs/firacode/6.2.0/fira_code.min.css"
-//         }
-//     ]
-// });
+useHead({
+    // title: "文章页面",
+    titleTemplate: `${article ? article.title : "页面跑路了"} | %s`,
+    meta: [
+        { name: "description", content: article.title },
+        {
+            name: "keywords",
+            content: article.articleTags.map((item) => item.name).join(",")
+        }
+    ],
+    link: [
+        {
+            rel: "stylesheet",
+            href: "https://cdn.bootcdn.net/ajax/libs/firacode/6.2.0/fira_code.min.css"
+        }
+    ]
+});
 
 onMounted(() => {
     if (!article) {
@@ -308,12 +345,14 @@ function gravatar(mail: string) {
 const replyData = reactive({
     articleId: article?.id,
     commentId: 0,
+    replyData: {} as commentTypes.IComment,
     content: "",
     email: "",
     nickName: "",
     password: "",
     url: ""
 });
+// 评论验证规则
 const replyRule = reactive({
     content: {
         tip: "请填写评论内容",
@@ -364,6 +403,25 @@ function reloadComment() {
     replyData.email = "";
     replyData.nickName = "";
     replyData.url = "";
+    replyData.commentId = 0;
+    replyData.replyData = {} as commentTypes.IComment;
+}
+
+/**
+ * 选择回复评论
+ */
+function selectReply(comment: commentTypes.IComment) {
+    replyData.commentId = comment.id;
+    replyData.replyData = comment;
+    pageUtil.scrollToDom(document.querySelector("#comments"), 150);
+}
+
+/**
+ * 取消回复
+ */
+function cancelReply() {
+    replyData.commentId = 0;
+    replyData.replyData = {} as commentTypes.IComment;
 }
 </script>
 
@@ -777,7 +835,7 @@ function reloadComment() {
                 margin-left: 20px;
 
                 > p {
-                    > span {
+                    .red {
                         color: red;
                     }
                 }
@@ -845,16 +903,21 @@ function reloadComment() {
             .submit {
                 background-color: var(--theme-color);
                 color: white;
-                padding: 10px 30px;
+                padding: 5px 20px;
                 display: inline-block;
                 width: auto;
                 border-radius: 5px;
                 cursor: pointer;
                 user-select: none;
+                font-size: 0.9rem;
 
                 &:hover {
                     opacity: 0.8;
                 }
+            }
+
+            .closeReply {
+                background-color: #909399;
             }
         }
     }
@@ -896,6 +959,7 @@ function reloadComment() {
         }
 
         .children {
+            position: relative;
             margin-left: 50px;
             margin-top: 15px;
         }
@@ -947,6 +1011,37 @@ function reloadComment() {
                             opacity: 0.8;
                         }
                     }
+                }
+            }
+        }
+
+        .replyBtn {
+            display: block;
+            position: absolute;
+            right: 5%;
+            top: 0;
+            cursor: pointer;
+            color: #999;
+            font-size: 12px;
+
+            p {
+                color: #008ac5;
+                white-space: nowrap;
+                position: absolute;
+                bottom: -100%;
+                left: 50%;
+                transform: translateX(-50%) translateY(10px);
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            &:hover {
+                opacity: 0.8;
+
+                p {
+                    transform: translateX(-50%) translateY(0);
+                    opacity: 1;
+                    visibility: visible;
                 }
             }
         }
