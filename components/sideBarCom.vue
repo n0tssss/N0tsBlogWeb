@@ -63,7 +63,7 @@ const router = useRouter();
 /**
  * 获取博客信息
  */
-const { data: blogInfo } = await http.configures.getBlogInfo();
+const blogInfo = await http.configures.getBlogInfo();
 
 onMounted(() => {
     timeUtil.getTimeDifference(

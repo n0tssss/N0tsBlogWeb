@@ -7,6 +7,7 @@
  */
 
 import loading from "@/utils/loading";
+import { ElNotification } from "element-plus";
 
 /**
  * 请求参数
@@ -24,6 +25,7 @@ interface IUseFetchOptions {
 interface HttpConfig {
     url: string;
     // method: "GET" | "POST" | "PUT" | "DELETE";
+    method: any;
     params?: any;
     body?: any;
     options?: IUseFetchOptions;
@@ -44,36 +46,45 @@ interface IResponse<T> {
  * @param config 请求参数
  * @returns 请求响应
  */
-export default async function http<T>(config: HttpConfig) {
+export default async function http<T>(config: HttpConfig): Promise<T> {
     const appConfig = useAppConfig();
     config.url = appConfig.baseAPI + config.url;
 
-    const responseData = await useFetch<IResponse<T>>(config.url, {
-        ...config,
-        ...config.options,
-        onRequest({ request, options }) {
-            // options.headers = options.headers || {};
-            // options.headers.authorization = "...";
-            loading.value.state = true;
-        },
-        onRequestError({ request, options, error }) {},
-        onResponse({ request, response, options }) {
-            if (loading.value.state) {
-                setTimeout(() => {
-                    loading.value.state = false;
-                }, loading.value.delay);
-            }
-            return response._data;
-        },
-        onResponseError({ request, response, options }) {
-            if (config.errorCallBack) {
-                config.errorCallBack(response);
-            }
-        }
-    });
+    return new Promise<T>(async (resolve, reject) => {
+        const responseData = (
+            await useFetch<IResponse<T>>(config.url, {
+                ...config,
+                ...config.options,
+                onRequest({ request, options }) {
+                    // options.headers = options.headers || {};
+                    // options.headers.authorization = "...";
+                    loading.value.state = true;
+                },
+                onRequestError({ request, options, error }) {},
+                onResponse({ request, response, options }) {
+                    if (loading.value.state) {
+                        setTimeout(() => {
+                            loading.value.state = false;
+                        }, loading.value.delay);
+                    }
 
-    return {
-        ...responseData,
-        data: computed(() => responseData.data.value?.data)
-    };
+                    return response._data;
+                },
+                onResponseError({ request, response, options }) {
+                    console.log("报错了");
+
+                    if (config.errorCallBack) {
+                        config.errorCallBack(response);
+                    }
+                }
+            })
+        ).data.value as IResponse<T>;
+
+        if (responseData.code == 400) {
+            ElNotification.warning(responseData.msg);
+            return reject(responseData);
+        }
+
+        return resolve(responseData.data);
+    });
 }

@@ -181,25 +181,25 @@ const router = useRouter();
 /**
  * 获取文章内容
  */
-const { data: article } = await http.acticle.get(route.params.id.toString());
-console.log("🚀 文章内容 | article", article.value);
+const article = await http.acticle.get(route.params.id.toString());
+console.log("🚀 文章内容 | article", article);
 
-useHead({
-    // title: "文章页面",
-    titleTemplate: `${
-        article.value ? article.value?.title : "页面跑路了"
-    } | %s`,
-    // meta: [{ name: "description", content: "My amazing site." }],
-    link: [
-        {
-            rel: "stylesheet",
-            href: "https://cdn.bootcdn.net/ajax/libs/firacode/6.2.0/fira_code.min.css"
-        }
-    ]
-});
+// useHead({
+//     // title: "文章页面",
+//     titleTemplate: `${
+//         article.value ? article.value?.title : "页面跑路了"
+//     } | %s`,
+//     // meta: [{ name: "description", content: "My amazing site." }],
+//     link: [
+//         {
+//             rel: "stylesheet",
+//             href: "https://cdn.bootcdn.net/ajax/libs/firacode/6.2.0/fira_code.min.css"
+//         }
+//     ]
+// });
 
 onMounted(() => {
-    if (!article.value) {
+    if (!article) {
         return router.push("/404");
     }
     scrollToTop();
@@ -269,11 +269,10 @@ const commentSearch = reactive<commentType.IGetComments>({
 });
 const comments = ref();
 async function getComment() {
-    commentSearch.articleId = Number(article.value?.id);
-    const { data } = await http.comments.get(
+    commentSearch.articleId = Number(article?.id);
+    comments.value = await http.comments.get(
         JSON.parse(JSON.stringify(commentSearch))
     );
-    comments.value = data.value;
     console.log("🚀 评论数据 | comments:", comments.value);
 }
 
@@ -307,7 +306,7 @@ function gravatar(mail: string) {
 
 // 评论数据
 const replyData = reactive({
-    articleId: article.value?.id,
+    articleId: article?.id,
     commentId: 0,
     content: "",
     email: "",
@@ -334,17 +333,32 @@ const replyRule = reactive({
  * 发送评论
  */
 async function sendComment() {
+    reloadCommentRules();
+    await nextTick();
     replyRule.content.trigger = !Boolean(replyData.content);
     replyRule.email.trigger = !Boolean(replyData.email);
     replyRule.nickName.trigger = !Boolean(replyData.nickName);
+    if (!replyData.content || !replyData.email || !replyData.nickName)
+        return ElNotification.warning("好好检查再发评论哦");
 
-    // if (!replyData.content || !replyData.email || !replyData.nickName) return;
     await http.comments.send(JSON.parse(JSON.stringify(replyData)));
     reloadComment();
     await getCommentAndScollTo();
     ElNotification.success("评论成功");
 }
 
+/**
+ * 清空验证
+ */
+function reloadCommentRules() {
+    replyRule.content.trigger = false;
+    replyRule.email.trigger = false;
+    replyRule.nickName.trigger = false;
+}
+
+/**
+ * 评论清空
+ */
 function reloadComment() {
     replyData.content = "";
     replyData.email = "";

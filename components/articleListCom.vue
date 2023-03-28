@@ -63,7 +63,7 @@ const props = defineProps<{
 const articleSearch = reactive<articleType.IGetArticleList>(
     props.articleSearch ? props.articleSearch : {}
 );
-const { data: articleList } = await http.acticle.getList(articleSearch);
+const articleList = await http.acticle.getList(articleSearch);
 console.log("🚀 文章列表 | articleList", articleList);
 
 /**

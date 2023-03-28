@@ -52,17 +52,17 @@ watch(
 );
 
 // 博客信息获取配置
-const { data: blogInfo } = await http.configures.getBlogInfo();
+const blogInfo = await http.configures.getBlogInfo();
 useHead({
-    title: `${blogInfo.value?.blogTitle} - ${blogInfo.value?.blogSubTitle}`,
+    title: `${blogInfo?.blogTitle} - ${blogInfo?.blogSubTitle}`,
     meta: [
         {
             name: "description",
-            content: `${blogInfo.value?.description}`
+            content: `${blogInfo?.description}`
         },
         {
             name: "keywords",
-            content: `${blogInfo.value?.keywords}`
+            content: `${blogInfo?.keywords}`
         }
     ],
     link() {
@@ -70,7 +70,7 @@ useHead({
             {
                 rel: "icon",
                 type: "image/x-icon",
-                href: `${blogInfo.value?.favicon}`
+                href: `${blogInfo?.favicon}`
             }
         ];
     }

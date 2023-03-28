@@ -68,11 +68,11 @@ const route = useRoute();
 /**
  * 获取博客标题
  */
-const { data: blogInfo } = await http.configures.getBlogInfo();
+const blogInfo = await http.configures.getBlogInfo();
 /**
  * 获取菜单列表
  */
-const { data: menus } = await http.menus.getList("header");
+const menus = await http.menus.getList("header");
 
 /**
  * 是否为本地路由链接
