@@ -42,7 +42,7 @@ watch(
             loadingElement = ElLoading.service({
                 lock: true,
                 body: true,
-                text: "全力加载中...",
+                text: "稍等哥们...",
                 fullscreen: true
             });
         } else if (loadingElement) {
@@ -54,15 +54,15 @@ watch(
 // 博客信息获取配置
 const blogInfo = await http.configures.getBlogInfo();
 useHead({
-    title: `${blogInfo?.blogTitle} - ${blogInfo?.blogSubTitle}`,
+    title: `${blogInfo.value?.blogTitle} - ${blogInfo.value?.blogSubTitle}`,
     meta: [
         {
             name: "description",
-            content: `${blogInfo?.description}`
+            content: `${blogInfo.value?.description}`
         },
         {
             name: "keywords",
-            content: `${blogInfo?.keywords}`
+            content: `${blogInfo.value?.keywords}`
         }
     ],
     link() {
@@ -70,7 +70,7 @@ useHead({
             {
                 rel: "icon",
                 type: "image/x-icon",
-                href: `${blogInfo?.favicon}`
+                href: `${blogInfo.value?.favicon}`
             }
         ];
     }

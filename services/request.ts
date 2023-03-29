@@ -46,44 +46,43 @@ interface IResponse<T> {
  * @param config 请求参数
  * @returns 请求响应
  */
-export default async function http<T>(config: HttpConfig): Promise<T> {
+export default async function http<T>(config: HttpConfig) {
     const appConfig = useAppConfig();
     config.url = appConfig.baseAPI + config.url;
 
-    return new Promise<T>(async (resolve, reject) => {
-        const responseData = (
-            await useFetch<IResponse<T>>(config.url, {
-                ...config,
-                ...config.options,
-                onRequest({ request, options }) {
-                    // options.headers = options.headers || {};
-                    // options.headers.authorization = "...";
-                    loading.value.state = true;
-                },
-                onRequestError({ request, options, error }) {},
-                onResponse({ request, response, options }) {
-                    if (loading.value.state) {
-                        setTimeout(() => {
-                            loading.value.state = false;
-                        }, loading.value.delay);
-                    }
-                    return response._data;
-                },
-                onResponseError({ request, response, options }) {
-                    console.log("报错了");
+    const responseData = await useFetch<IResponse<T>>(config.url, {
+        ...config,
+        ...config.options,
+        onRequest({ request, options }) {
+            // options.headers = options.headers || {};
+            // options.headers.authorization = "...";
+            loading.value.state = true;
+        },
+        onRequestError({ request, options, error }) {},
+        onResponse({ request, response, options }) {
+            if (loading.value.state) {
+                setTimeout(() => {
+                    loading.value.state = false;
+                }, loading.value.delay);
+            }
 
-                    if (config.errorCallBack) {
-                        config.errorCallBack(response);
-                    }
-                }
-            })
-        ).data.value as IResponse<T>;
+            return response._data;
+        },
+        onResponseError({ request, response, options }) {
+            console.log("报错了");
 
-        if (responseData.code == 400) {
-            ElNotification.warning(responseData.msg);
-            return reject(responseData);
+            if (config.errorCallBack) {
+                config.errorCallBack(response);
+            }
         }
-
-        return resolve(responseData.data);
     });
+
+    if (!responseData.data.value) {
+        return Promise.reject();
+    }
+    if (responseData.data.value.code == 400) {
+        ElNotification.warning(responseData.data.value.msg);
+        return Promise.reject();
+    }
+    return Promise.resolve(computed(() => responseData.data.value?.data));
 }

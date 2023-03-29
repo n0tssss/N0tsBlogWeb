@@ -240,12 +240,14 @@ console.log("🚀 文章内容 | article", article);
 
 useHead({
     // title: "文章页面",
-    titleTemplate: `${article ? article.title : "页面跑路了"} | %s`,
+    titleTemplate: `${article.value ? article.value.title : "页面跑路了"} | %s`,
     meta: [
-        { name: "description", content: article.title },
+        { name: "description", content: article.value?.title },
         {
             name: "keywords",
-            content: article.articleTags.map((item) => item.name).join(",")
+            content: article.value?.articleTags
+                .map((item) => item.name)
+                .join(",")
         }
     ],
     link: [
@@ -332,10 +334,11 @@ const commentSearch = reactive<commentType.IGetComments>({
 });
 const comments = ref();
 async function getComment() {
-    commentSearch.articleId = Number(article?.id);
-    comments.value = await http.comments.get(
+    commentSearch.articleId = Number(article.value?.id);
+    const { value: data } = await http.comments.get(
         JSON.parse(JSON.stringify(commentSearch))
     );
+    comments.value = data;
     console.log("🚀 评论数据 | comments:", comments.value);
 }
 
@@ -369,7 +372,7 @@ function gravatar(mail: string) {
 
 // 评论数据
 const replyData = reactive({
-    articleId: article?.id,
+    articleId: article.value?.id,
     commentId: 0,
     replyData: {} as commentTypes.IComment,
     content: "",
@@ -453,9 +456,10 @@ function cancelReply() {
 /**
  * 获取友链
  */
-const links = ref<Array<linksTypes.ILinks>>([]);
+const links = ref<Array<linksTypes.ILinks>>();
 async function getFriendList() {
-    links.value = await http.links.getList();
+    const { value: data } = await http.links.getList();
+    links.value = data;
     console.log("🚀 友链列表 | links.value:", links.value);
 }
 </script>

@@ -60,6 +60,7 @@ const props = defineProps<{
 /**
  * 获取文章列表
  */
+console.log(props.articleSearch);
 const articleSearch = reactive<articleType.IGetArticleList>(
     props.articleSearch ? props.articleSearch : {}
 );
