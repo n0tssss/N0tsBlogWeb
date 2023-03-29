@@ -10,10 +10,12 @@ import acticle from "./acticle/acticle";
 import configures from "./configures/configures";
 import menus from "./menus/menus";
 import comments from "./comments/comments";
+import links from "./links/links";
 
 export default {
     acticle,
     configures,
     menus,
-    comments
+    comments,
+    links
 };

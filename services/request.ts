@@ -67,7 +67,6 @@ export default async function http<T>(config: HttpConfig): Promise<T> {
                             loading.value.state = false;
                         }, loading.value.delay);
                     }
-
                     return response._data;
                 },
                 onResponseError({ request, response, options }) {

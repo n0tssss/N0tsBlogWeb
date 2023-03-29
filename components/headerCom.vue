@@ -124,7 +124,7 @@ function listenScroll() {
     padding: 0 30px;
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 2;
     transform: translateY(-100%);
 }
 

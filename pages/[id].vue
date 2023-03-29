@@ -11,6 +11,26 @@
             <div class="dot"></div>
             <div id="title">{{ article.title }}</div>
             <div id="content" v-html="article.content"></div>
+            <div id="links">
+                <a
+                    :href="item.url"
+                    :target="item.target"
+                    v-for="(item, index) in links"
+                    :key="index"
+                >
+                    <div>
+                        <img
+                            :src="item.image"
+                            :alt="item.name"
+                            @error="imgError"
+                        />
+                        <div class="content">
+                            <div class="name">{{ item.name }}</div>
+                            <div class="desc">{{ item.description }}</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
             <div id="comments" v-if="comments">
                 <div class="totals">
                     <Comment size="18" />
@@ -207,6 +227,7 @@ import md5 from "md5";
 import pageUtil from "@/utils/pageUtil";
 import { ElNotification } from "element-plus";
 import * as commentTypes from "@/services/comments/type";
+import * as linksTypes from "@/services/links/type";
 
 const route = useRoute();
 const router = useRouter();
@@ -235,7 +256,7 @@ useHead({
     ]
 });
 
-onMounted(() => {
+onMounted(async () => {
     if (!article) {
         return router.push("/404");
     }
@@ -245,6 +266,11 @@ onMounted(() => {
     setTimeout(() => {
         getComment();
     }, 0);
+
+    if (route.path == "/friend") {
+        await nextTick();
+        getFriendList();
+    }
 });
 
 /**
@@ -422,6 +448,15 @@ function selectReply(comment: commentTypes.IComment) {
 function cancelReply() {
     replyData.commentId = 0;
     replyData.replyData = {} as commentTypes.IComment;
+}
+
+/**
+ * 获取友链
+ */
+const links = ref<Array<linksTypes.ILinks>>([]);
+async function getFriendList() {
+    links.value = await http.links.getList();
+    console.log("🚀 友链列表 | links.value:", links.value);
 }
 </script>
 
@@ -790,6 +825,73 @@ function cancelReply() {
 
 #content :deep(strong) {
     display: block;
+}
+
+#links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    > a {
+        display: block;
+        width: 48%;
+        color: var(--text-color);
+        margin-bottom: 20px;
+        padding: 20px 15px;
+        box-sizing: border-box;
+        position: relative;
+        z-index: 1;
+
+        &::after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--bg-color);
+            z-index: -1;
+        }
+
+        &:hover {
+            transform: translateY(-5px);
+
+            img {
+                transform: rotate(360deg);
+            }
+
+            &::after {
+                width: 100%;
+            }
+        }
+
+        > div {
+            width: 100%;
+            display: flex;
+
+            img {
+                width: 60px;
+                min-width: 60px;
+                height: 60px;
+                border-radius: 50%;
+            }
+
+            .content {
+                margin-left: 10px;
+                font-size: 0.9rem;
+
+                .desc {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    font-weight: 300;
+                }
+            }
+        }
+    }
 }
 
 #comments {
