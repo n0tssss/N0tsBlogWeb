@@ -5,6 +5,7 @@ export { withCtx, withDirectives, withKeys, withMemo, withModifiers, withScopeId
 export { default as acticleUtil } from '../utils/acticleUtil';
 export { default as loading } from '../utils/loading';
 export { default as pageUtil } from '../utils/pageUtil';
+export { default as scrollAnimationUtil } from '../utils/scrollAnimationUtil';
 export { default as themeUtil } from '../utils/themeUtil';
 export { default as timeUtil } from '../utils/timeUtil';
 export { definePageMeta } from '../node_modules/nuxt/dist/pages/runtime/composables';
