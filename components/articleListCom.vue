@@ -7,6 +7,8 @@
 -->
 <template>
     <div id="articleList">
+        <!-- 侧边分割线 -->
+        <div id="splitLine"></div>
         <p class="searchText" v-if="articleList && props.articleSearch?.title">
             “<span style="color: red">{{ props.articleSearch?.title }}</span
             >” 的搜索结果共有：{{ articleList?.totalSize }}
@@ -162,8 +164,25 @@ watch(
 </script>
 
 <style scoped lang="less">
+#splitLine {
+    position: absolute;
+    top: 0;
+    left: -32px;
+    height: 100%;
+    width: 2px !important;
+    height: 100%;
+    background-image: linear-gradient(
+        to bottom,
+        var(--background-color-2),
+        var(--background-color-1) 50px 90%,
+        var(--background-color-2)
+    );
+    box-shadow: none !important;
+}
+
 #articleList {
     margin-left: 30px;
+    position: relative;
 
     .searchText {
         font-size: 20px;

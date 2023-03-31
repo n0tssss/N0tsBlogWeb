@@ -48,8 +48,6 @@
                 </div>
             </div>
         </div>
-        <!-- 侧边分割线 -->
-        <div id="splitLine"></div>
     </div>
 </template>
 
@@ -193,21 +191,5 @@ function searchGo() {
         color: #999999;
         text-align: center;
     }
-}
-
-#splitLine {
-    position: absolute;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: 2px !important;
-    height: 100%;
-    background-image: linear-gradient(
-        to bottom,
-        var(--background-color-2),
-        var(--background-color-1) 50px 90%,
-        var(--background-color-2)
-    );
-    box-shadow: none !important;
 }
 </style>

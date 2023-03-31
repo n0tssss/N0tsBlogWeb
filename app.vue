@@ -134,4 +134,10 @@ useHead({
         width: 90%;
     }
 }
+
+@media screen and (max-width: 960px) {
+    #nuxtPage {
+        flex-wrap: wrap;
+    }
+}
 </style>
