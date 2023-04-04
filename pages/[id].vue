@@ -144,11 +144,16 @@
                                         {{ item.createTime }}
                                     </span>
                                 </div>
-                                <div class="content">{{ item.content }}</div>
-                            </div>
-                            <div class="replyBtn" @click="selectReply(item)">
-                                回复
-                                <p>@{{ item.nickName }}</p>
+                                <div class="content">
+                                    {{ item.content }}
+                                    <div
+                                        class="replyBtn"
+                                        @click="selectReply(item)"
+                                    >
+                                        回复
+                                        <p>@{{ item.nickName }}</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div
@@ -182,15 +187,18 @@
                                         v-if="
                                             item2.parentName != item2.nickName
                                         "
-                                        >回复
+                                    >
                                         <span>@{{ item2.parentName }}</span
                                         >：</span
                                     >{{ item2.content }}
+                                    <div
+                                        class="replyBtn"
+                                        @click="selectReply(item2)"
+                                    >
+                                        回复
+                                        <p>@{{ item2.nickName }}</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="replyBtn" @click="selectReply(item2)">
-                                回复
-                                <p>@{{ item2.nickName }}</p>
                             </div>
                         </div>
                     </div>
@@ -1095,7 +1103,7 @@ async function getFriendList() {
         .children {
             position: relative;
             margin-left: 50px;
-            margin-top: 15px;
+            margin-top: 30px;
         }
 
         .avatar {
@@ -1135,6 +1143,7 @@ async function getFriendList() {
                 line-height: 1.5;
                 white-space: pre-wrap;
                 word-break: break-all;
+                position: relative;
 
                 .parent {
                     span {
@@ -1152,8 +1161,8 @@ async function getFriendList() {
         .replyBtn {
             display: block;
             position: absolute;
-            right: 5%;
-            top: 0;
+            bottom: -20px;
+            left: -3px;
             cursor: pointer;
             color: #999;
             font-size: 12px;
@@ -1179,6 +1188,26 @@ async function getFriendList() {
                 }
             }
         }
+    }
+}
+
+@media screen and (max-width: 700px) {
+    #links {
+        > a {
+            width: 100%;
+        }
+    }
+}
+
+@media screen and (max-width: 560px) {
+    .dot,
+    #splitLine {
+        display: none;
+    }
+
+    #contentBox {
+        margin-left: 0;
+        padding: 20px 10px;
     }
 }
 </style>
