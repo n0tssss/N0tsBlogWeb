@@ -136,8 +136,18 @@ useHead({
 }
 
 @media screen and (max-width: 960px) {
+    #blank {
+        height: 3%;
+    }
+
+    #main {
+        width: 100%;
+    }
+
     #nuxtPage {
         flex-direction: column-reverse;
+        padding: 10px;
+        margin: 25px 5px;
 
         #sidebar {
             min-width: 100%;

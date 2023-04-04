@@ -442,4 +442,15 @@ const mobileChildrenMenuShow = ref<Array<boolean>>([]);
         }
     }
 }
+
+@media screen and (max-width: 560px) {
+    .title {
+        flex-direction: column;
+        align-items: flex-start;
+
+        h1 {
+            font-size: 1.5rem;
+        }
+    }
+}
 </style>

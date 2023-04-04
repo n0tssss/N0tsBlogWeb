@@ -232,7 +232,7 @@ watch(
 
             .img {
                 width: 100%;
-                height: 200px;
+                max-height: 200px;
                 overflow: hidden;
                 display: flex;
                 align-items: center;
@@ -292,6 +292,26 @@ watch(
 
         .waterfall {
             display: none;
+        }
+    }
+}
+
+@media screen and (max-width: 560px) {
+    #articleList {
+        margin-left: 0;
+
+        #splitLine {
+            display: none;
+        }
+
+        .dot {
+            display: none;
+        }
+
+        .articleLink {
+            > div {
+                padding: 20px 15px !important;
+            }
         }
     }
 }

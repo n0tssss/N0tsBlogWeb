@@ -240,25 +240,31 @@ const router = useRouter();
 const article = await http.acticle.get(route.params.id.toString());
 console.log("🚀 文章内容 | article", article);
 
-useHead({
-    // title: "文章页面",
-    titleTemplate: `${article.value ? article.value.title : "页面跑路了"} | %s`,
-    meta: [
-        { name: "description", content: article.value?.title },
-        {
-            name: "keywords",
-            content: article.value?.articleTags
-                .map((item) => item.name)
-                .join(",")
-        }
-    ],
-    link: [
-        {
-            rel: "stylesheet",
-            href: "https://cdn.bootcdn.net/ajax/libs/firacode/6.2.0/fira_code.min.css"
-        }
-    ]
-});
+if (article.value) {
+    const introduction =
+        article.value.introduction.replaceAll("\n", "").substring(0, 100) +
+        "...";
+    useHead({
+        titleTemplate: `${
+            article.value ? article.value.title : "页面跑路了"
+        } | %s`,
+        meta: [
+            { name: "description", content: introduction },
+            {
+                name: "keywords",
+                content: article.value.articleTags
+                    .map((item) => item.name)
+                    .join(",")
+            }
+        ],
+        link: [
+            {
+                rel: "stylesheet",
+                href: "https://cdn.bootcdn.net/ajax/libs/firacode/6.2.0/fira_code.min.css"
+            }
+        ]
+    });
+}
 
 onMounted(async () => {
     if (!article) {
