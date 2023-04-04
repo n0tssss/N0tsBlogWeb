@@ -77,10 +77,11 @@
         <el-pagination
             v-if="articleList"
             background
-            layout="prev, pager, next, total"
+            layout="prev, pager, next"
             :page-count="articleList.totalPage"
             :total="articleList.totalSize"
             v-model:current-page="articleSearch.pageIndex"
+            small
         />
     </div>
 </template>

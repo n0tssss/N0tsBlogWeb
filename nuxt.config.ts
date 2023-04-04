@@ -14,7 +14,8 @@ export default defineNuxtConfig({
             viewport: "width=device-width, initial-scale=1.0"
         },
         // 页面过渡
-        pageTransition: { name: "page", mode: "out-in" }
+        pageTransition: { name: "page", mode: "out-in" },
+        cdnURL: "https://n0ts-1253450248.cos.ap-shanghai.myqcloud.com/n0ts-blog/"
     },
     css: ["@/assets/css/global.less", "@/assets/css/themes.less"]
 });

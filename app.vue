@@ -137,7 +137,22 @@ useHead({
 
 @media screen and (max-width: 960px) {
     #nuxtPage {
-        flex-wrap: wrap;
+        flex-direction: column-reverse;
+
+        #sidebar {
+            min-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 30px 0;
+
+            > div {
+                margin-bottom: 30px;
+
+                &:hover {
+                    transform: scale(1) rotate(0) translateY(-5px);
+                }
+            }
+        }
     }
 }
 </style>

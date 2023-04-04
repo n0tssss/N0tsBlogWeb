@@ -1,6 +1,6 @@
 <template>
     <div id="sidebar">
-        <div class="tools">
+        <div class="tools search">
             <div class="content">
                 <div class="search">
                     <search theme="outline" size="20" />
@@ -84,9 +84,11 @@ function searchGo() {
 <style scoped lang="less">
 #sidebar {
     position: relative;
+    padding-right: 20px;
+    box-sizing: border-box;
 
-    > div:not(:last-child) {
-        width: 90%;
+    > div {
+        width: 100%;
         border-radius: 20px;
         overflow: hidden;
         margin-bottom: 20px;
@@ -117,7 +119,7 @@ function searchGo() {
     .adminDescription {
         background-color: var(--theme-color);
         color: white;
-        padding: 20px 30px;
+        padding: 30px 30px;
         font-weight: 300;
         position: relative;
     }
@@ -173,6 +175,9 @@ function searchGo() {
 }
 
 #lovexhj {
+    max-width: 300px;
+    margin: 0 auto;
+
     .lovexhjImg {
         display: flex;
         justify-content: space-evenly;

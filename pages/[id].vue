@@ -6,7 +6,9 @@
  * @Mail：mail@n0ts.cn
 -->
 <template>
-    <div>
+    <div id="articleInfo">
+        <!-- 侧边分割线 -->
+        <div id="splitLine"></div>
         <div id="contentBox" v-if="article">
             <div class="dot"></div>
             <div id="title">{{ article.title }}</div>
@@ -465,6 +467,26 @@ async function getFriendList() {
 </script>
 
 <style lang="less">
+#articleInfo {
+    position: relative;
+}
+
+#splitLine {
+    position: absolute;
+    top: 0;
+    left: -2px;
+    height: 100%;
+    width: 2px !important;
+    height: 100%;
+    background-image: linear-gradient(
+        to bottom,
+        var(--background-color-2),
+        var(--background-color-1) 50px 90%,
+        var(--background-color-2)
+    );
+    box-shadow: none !important;
+}
+
 #contentBox,
 #notFound {
     margin-left: 30px;
