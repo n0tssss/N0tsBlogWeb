@@ -5,4 +5,4 @@ const inlineConfig = {}
 
 import cfg0 from "/Users/n0ts/Projects/nuts-blog-web/app.config.ts"
 
-export default defuFn(cfg0, inlineConfig)
+export default /* #__PURE__ */ defuFn(cfg0, inlineConfig)
