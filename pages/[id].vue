@@ -6,11 +6,33 @@
  * @Mail：mail@n0ts.cn
 -->
 <template>
-    <div>
+    <div id="articleInfo">
+        <!-- 侧边分割线 -->
+        <div id="splitLine"></div>
         <div id="contentBox" v-if="article">
             <div class="dot"></div>
             <div id="title">{{ article.title }}</div>
             <div id="content" v-html="article.content"></div>
+            <div id="links">
+                <a
+                    :href="item.url"
+                    :target="item.target"
+                    v-for="(item, index) in links"
+                    :key="index"
+                >
+                    <div>
+                        <img
+                            :src="item.image"
+                            :alt="item.name"
+                            @error="imgError"
+                        />
+                        <div class="content">
+                            <div class="name">{{ item.name }}</div>
+                            <div class="desc">{{ item.description }}</div>
+                        </div>
+                    </div>
+                </a>
+            </div>
             <div id="comments" v-if="comments">
                 <div class="totals">
                     <Comment size="18" />
@@ -21,10 +43,18 @@
                     <div>
                         <div :class="{ error: replyRule.content.trigger }">
                             <p>
-                                评论 <span>*</span>
-                                <span v-if="replyRule.content.trigger">{{
-                                    replyRule.content.tip
-                                }}</span>
+                                <span v-if="replyData.commentId == 0">内容</span
+                                ><span v-else
+                                    >回复 @{{
+                                        replyData.replyData.nickName
+                                    }}</span
+                                >
+                                <span class="red"> *</span>
+                                <span
+                                    v-if="replyRule.content.trigger"
+                                    class="red"
+                                    >{{ replyRule.content.tip }}</span
+                                >
                             </p>
                             <textarea
                                 rows="4"
@@ -36,10 +66,12 @@
                     <div>
                         <div :class="{ error: replyRule.nickName.trigger }">
                             <p>
-                                昵称 <span>*</span>
-                                <span v-if="replyRule.nickName.trigger">{{
-                                    replyRule.nickName.tip
-                                }}</span>
+                                <span>昵称</span><span class="red"> *</span>
+                                <span
+                                    v-if="replyRule.nickName.trigger"
+                                    class="red"
+                                    >{{ replyRule.nickName.tip }}</span
+                                >
                             </p>
                             <input
                                 type="text"
@@ -49,10 +81,12 @@
                         </div>
                         <div :class="{ error: replyRule.email.trigger }">
                             <p>
-                                邮箱 <span>*</span>
-                                <span v-if="replyRule.email.trigger">{{
-                                    replyRule.email.tip
-                                }}</span>
+                                <span>邮箱</span><span class="red"> *</span>
+                                <span
+                                    v-if="replyRule.email.trigger"
+                                    class="red"
+                                    >{{ replyRule.email.tip }}</span
+                                >
                             </p>
                             <input
                                 type="text"
@@ -72,7 +106,19 @@
                         </div>
                     </div>
                     <div>
-                        <div class="submit" @click="sendComment">评论！</div>
+                        <div class="submit" @click="sendComment">
+                            <span v-if="replyData.commentId == 0">发送</span
+                            ><span v-else
+                                >回复 @{{ replyData.replyData.nickName }}</span
+                            >
+                        </div>
+                        <div
+                            class="submit closeReply"
+                            @click="cancelReply"
+                            v-if="replyData.commentId != 0"
+                        >
+                            取消回复
+                        </div>
                     </div>
                 </div>
                 <div class="list">
@@ -98,7 +144,16 @@
                                         {{ item.createTime }}
                                     </span>
                                 </div>
-                                <div class="content">{{ item.content }}</div>
+                                <div class="content">
+                                    {{ item.content }}
+                                    <div
+                                        class="replyBtn"
+                                        @click="selectReply(item)"
+                                    >
+                                        回复
+                                        <p>@{{ item.nickName }}</p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                         <div
@@ -132,10 +187,17 @@
                                         v-if="
                                             item2.parentName != item2.nickName
                                         "
-                                        >回复
+                                    >
                                         <span>@{{ item2.parentName }}</span
                                         >：</span
                                     >{{ item2.content }}
+                                    <div
+                                        class="replyBtn"
+                                        @click="selectReply(item2)"
+                                    >
+                                        回复
+                                        <p>@{{ item2.nickName }}</p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -174,6 +236,8 @@ import { Comment } from "@icon-park/vue-next";
 import md5 from "md5";
 import pageUtil from "@/utils/pageUtil";
 import { ElNotification } from "element-plus";
+import * as commentTypes from "@/services/comments/type";
+import * as linksTypes from "@/services/links/type";
 
 const route = useRoute();
 const router = useRouter();
@@ -181,25 +245,37 @@ const router = useRouter();
 /**
  * 获取文章内容
  */
-const { data: article } = await http.acticle.get(route.params.id.toString());
-console.log("🚀 文章内容 | article", article.value);
+const article = await http.acticle.get(route.params.id.toString());
+console.log("🚀 文章内容 | article", article);
 
-useHead({
-    // title: "文章页面",
-    titleTemplate: `${
-        article.value ? article.value?.title : "页面跑路了"
-    } | %s`,
-    // meta: [{ name: "description", content: "My amazing site." }],
-    link: [
-        {
-            rel: "stylesheet",
-            href: "https://cdn.bootcdn.net/ajax/libs/firacode/6.2.0/fira_code.min.css"
-        }
-    ]
-});
+if (article.value) {
+    const introduction =
+        article.value.introduction.replaceAll("\n", "").substring(0, 100) +
+        "...";
+    useHead({
+        titleTemplate: `${
+            article.value ? article.value.title : "页面跑路了"
+        } | %s`,
+        meta: [
+            { name: "description", content: introduction },
+            {
+                name: "keywords",
+                content: article.value.articleTags
+                    .map((item) => item.name)
+                    .join(",")
+            }
+        ],
+        link: [
+            {
+                rel: "stylesheet",
+                href: "https://cdn.bootcdn.net/ajax/libs/firacode/6.2.0/fira_code.min.css"
+            }
+        ]
+    });
+}
 
-onMounted(() => {
-    if (!article.value) {
+onMounted(async () => {
+    if (!article) {
         return router.push("/404");
     }
     scrollToTop();
@@ -208,6 +284,11 @@ onMounted(() => {
     setTimeout(() => {
         getComment();
     }, 0);
+
+    if (route.path == "/friend") {
+        await nextTick();
+        getFriendList();
+    }
 });
 
 /**
@@ -270,10 +351,10 @@ const commentSearch = reactive<commentType.IGetComments>({
 const comments = ref();
 async function getComment() {
     commentSearch.articleId = Number(article.value?.id);
-    const { data } = await http.comments.get(
+    const { value: data } = await http.comments.get(
         JSON.parse(JSON.stringify(commentSearch))
     );
-    comments.value = data.value;
+    comments.value = data;
     console.log("🚀 评论数据 | comments:", comments.value);
 }
 
@@ -309,12 +390,14 @@ function gravatar(mail: string) {
 const replyData = reactive({
     articleId: article.value?.id,
     commentId: 0,
+    replyData: {} as commentTypes.IComment,
     content: "",
     email: "",
     nickName: "",
     password: "",
     url: ""
 });
+// 评论验证规则
 const replyRule = reactive({
     content: {
         tip: "请填写评论内容",
@@ -334,26 +417,90 @@ const replyRule = reactive({
  * 发送评论
  */
 async function sendComment() {
+    reloadCommentRules();
+    await nextTick();
     replyRule.content.trigger = !Boolean(replyData.content);
     replyRule.email.trigger = !Boolean(replyData.email);
     replyRule.nickName.trigger = !Boolean(replyData.nickName);
+    if (!replyData.content || !replyData.email || !replyData.nickName)
+        return ElNotification.warning("好好检查再发评论哦");
 
-    // if (!replyData.content || !replyData.email || !replyData.nickName) return;
     await http.comments.send(JSON.parse(JSON.stringify(replyData)));
     reloadComment();
     await getCommentAndScollTo();
     ElNotification.success("评论成功");
 }
 
+/**
+ * 清空验证
+ */
+function reloadCommentRules() {
+    replyRule.content.trigger = false;
+    replyRule.email.trigger = false;
+    replyRule.nickName.trigger = false;
+}
+
+/**
+ * 评论清空
+ */
 function reloadComment() {
     replyData.content = "";
     replyData.email = "";
     replyData.nickName = "";
     replyData.url = "";
+    replyData.commentId = 0;
+    replyData.replyData = {} as commentTypes.IComment;
+}
+
+/**
+ * 选择回复评论
+ */
+function selectReply(comment: commentTypes.IComment) {
+    replyData.commentId = comment.id;
+    replyData.replyData = comment;
+    pageUtil.scrollToDom(document.querySelector("#comments"), 150);
+}
+
+/**
+ * 取消回复
+ */
+function cancelReply() {
+    replyData.commentId = 0;
+    replyData.replyData = {} as commentTypes.IComment;
+}
+
+/**
+ * 获取友链
+ */
+const links = ref<Array<linksTypes.ILinks>>();
+async function getFriendList() {
+    const { value: data } = await http.links.getList();
+    links.value = data;
+    console.log("🚀 友链列表 | links.value:", links.value);
 }
 </script>
 
 <style lang="less">
+#articleInfo {
+    position: relative;
+}
+
+#splitLine {
+    position: absolute;
+    top: 0;
+    left: -2px;
+    height: 100%;
+    width: 2px !important;
+    height: 100%;
+    background-image: linear-gradient(
+        to bottom,
+        var(--background-color-2),
+        var(--background-color-1) 50px 90%,
+        var(--background-color-2)
+    );
+    box-shadow: none !important;
+}
+
 #contentBox,
 #notFound {
     margin-left: 30px;
@@ -720,6 +867,73 @@ function reloadComment() {
     display: block;
 }
 
+#links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+
+    > a {
+        display: block;
+        width: 48%;
+        color: var(--text-color);
+        margin-bottom: 20px;
+        padding: 20px 15px;
+        box-sizing: border-box;
+        position: relative;
+        z-index: 1;
+
+        &::after {
+            content: "";
+            display: block;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 0;
+            height: 100%;
+            background-color: var(--bg-color);
+            z-index: -1;
+        }
+
+        &:hover {
+            transform: translateY(-5px);
+
+            img {
+                transform: rotate(360deg);
+            }
+
+            &::after {
+                width: 100%;
+            }
+        }
+
+        > div {
+            width: 100%;
+            display: flex;
+
+            img {
+                width: 60px;
+                min-width: 60px;
+                height: 60px;
+                border-radius: 50%;
+            }
+
+            .content {
+                margin-left: 10px;
+                font-size: 0.9rem;
+
+                .desc {
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    display: -webkit-box;
+                    -webkit-line-clamp: 2;
+                    -webkit-box-orient: vertical;
+                    font-weight: 300;
+                }
+            }
+        }
+    }
+}
+
 #comments {
     margin: 100px 0 30px;
 
@@ -763,7 +977,7 @@ function reloadComment() {
                 margin-left: 20px;
 
                 > p {
-                    > span {
+                    .red {
                         color: red;
                     }
                 }
@@ -831,16 +1045,21 @@ function reloadComment() {
             .submit {
                 background-color: var(--theme-color);
                 color: white;
-                padding: 10px 30px;
+                padding: 5px 20px;
                 display: inline-block;
                 width: auto;
                 border-radius: 5px;
                 cursor: pointer;
                 user-select: none;
+                font-size: 0.9rem;
 
                 &:hover {
                     opacity: 0.8;
                 }
+            }
+
+            .closeReply {
+                background-color: #909399;
             }
         }
     }
@@ -882,8 +1101,9 @@ function reloadComment() {
         }
 
         .children {
+            position: relative;
             margin-left: 50px;
-            margin-top: 15px;
+            margin-top: 30px;
         }
 
         .avatar {
@@ -923,6 +1143,7 @@ function reloadComment() {
                 line-height: 1.5;
                 white-space: pre-wrap;
                 word-break: break-all;
+                position: relative;
 
                 .parent {
                     span {
@@ -936,6 +1157,57 @@ function reloadComment() {
                 }
             }
         }
+
+        .replyBtn {
+            display: block;
+            position: absolute;
+            bottom: -20px;
+            left: -3px;
+            cursor: pointer;
+            color: #999;
+            font-size: 12px;
+
+            p {
+                color: #008ac5;
+                white-space: nowrap;
+                position: absolute;
+                bottom: -100%;
+                left: 50%;
+                transform: translateX(-50%) translateY(10px);
+                opacity: 0;
+                visibility: hidden;
+            }
+
+            &:hover {
+                opacity: 0.8;
+
+                p {
+                    transform: translateX(-50%) translateY(0);
+                    opacity: 1;
+                    visibility: visible;
+                }
+            }
+        }
+    }
+}
+
+@media screen and (max-width: 700px) {
+    #links {
+        > a {
+            width: 100%;
+        }
+    }
+}
+
+@media screen and (max-width: 560px) {
+    .dot,
+    #splitLine {
+        display: none;
+    }
+
+    #contentBox {
+        margin-left: 0;
+        padding: 20px 10px;
     }
 }
 </style>

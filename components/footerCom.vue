@@ -26,7 +26,7 @@ import timeUtil from "@/utils/timeUtil";
 /**
  * 获取博客信息
  */
-const { data: blogInfo } = await http.configures.getBlogInfo();
+const blogInfo = await http.configures.getBlogInfo();
 
 // 获取当前年份
 const year = new Date().getFullYear();

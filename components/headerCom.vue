@@ -56,23 +56,83 @@
                 </li>
             </ul>
         </div>
+        <div class="mobile-menus">
+            <application-menu
+                theme="outline"
+                size="24"
+                @click="mobileMenuShow = !mobileMenuShow"
+            />
+            <!-- 一级菜单 -->
+            <ul :class="{ mobileMenuShow: mobileMenuShow }">
+                <li
+                    v-for="(menu, index1) in menus"
+                    :key="index1"
+                    :class="{
+                        active: route.path == menu.url || menu.url == '',
+                        hoverHide: menu.children.length > 0
+                    }"
+                >
+                    <!-- 下拉按钮 -->
+                    <p
+                        v-if="menu.url == ''"
+                        @click="
+                            mobileChildrenMenuShow[index1] =
+                                !mobileChildrenMenuShow[index1]
+                        "
+                    >
+                        {{ menu.name }}
+                        <Down />
+                    </p>
+                    <!-- 内页按钮 -->
+                    <nuxt-link
+                        v-else-if="isLocalLink(menu.url)"
+                        :to="menu.url"
+                        >{{ menu.name }}</nuxt-link
+                    >
+                    <!-- 外链按钮 -->
+                    <a v-else :href="menu.url" target="_blank">{{
+                        menu.name
+                    }}</a>
+
+                    <!-- 二级菜单 -->
+                    <ul
+                        class="children"
+                        v-if="menu.children.length > 0"
+                        :class="{
+                            'children-show': mobileChildrenMenuShow[index1]
+                        }"
+                    >
+                        <li v-for="(item, index) in menu.children" :key="index">
+                            <nuxt-link
+                                v-if="isLocalLink(item.url)"
+                                :to="item.url"
+                                >{{ item.name }}
+                            </nuxt-link>
+                            <a v-else :href="item.url" target="_blank">{{
+                                item.name
+                            }}</a>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
     </div>
 </template>
 
 <script setup lang="ts">
 import http from "@/services/index";
-import { Down } from "@icon-park/vue-next";
+import { Down, ApplicationMenu } from "@icon-park/vue-next";
 
 const route = useRoute();
 
 /**
  * 获取博客标题
  */
-const { data: blogInfo } = await http.configures.getBlogInfo();
+const blogInfo = await http.configures.getBlogInfo();
 /**
  * 获取菜单列表
  */
-const { data: menus } = await http.menus.getList("header");
+const menus = await http.menus.getList("header");
 
 /**
  * 是否为本地路由链接
@@ -107,6 +167,9 @@ function listenScroll() {
         }, 10);
     });
 }
+
+const mobileMenuShow = ref(false);
+const mobileChildrenMenuShow = ref<Array<boolean>>([]);
 </script>
 
 <style scoped lang="less">
@@ -124,7 +187,7 @@ function listenScroll() {
     padding: 0 30px;
     position: sticky;
     top: 0;
-    z-index: 1;
+    z-index: 2;
     transform: translateY(-100%);
 }
 
@@ -262,6 +325,131 @@ function listenScroll() {
             p {
                 color: #ffffff;
             }
+        }
+    }
+}
+
+.mobile-menus {
+    display: none;
+}
+
+@media screen and (max-width: 1000px) {
+    .menus {
+        display: none;
+    }
+
+    .mobile-menus {
+        position: relative;
+        display: block;
+
+        > .i-icon {
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 10px;
+            color: var(--text-color);
+
+            &:hover {
+                background-color: var(--theme-color);
+                color: white;
+            }
+        }
+
+        .i-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        > ul {
+            position: absolute;
+            right: 0;
+            top: 100%;
+            white-space: nowrap;
+            background-color: var(--background-color-1);
+            box-shadow: rgba(0, 0, 0, 0.3) 0px 19px 38px,
+                rgba(0, 0, 0, 0.22) 0px 15px 12px;
+            border-radius: 10px;
+            padding: 5px 0;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+
+            > li {
+                cursor: pointer;
+                border-radius: 5px;
+
+                &:last-child {
+                    border-bottom: none;
+                }
+
+                a,
+                p {
+                    padding: 10px 50px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: var(--text-color);
+                }
+
+                .children {
+                    background-color: var(--background-color-2);
+                    border-radius: 10px;
+                    width: 90%;
+                    margin: 0 auto;
+                    height: 0;
+                    visibility: hidden;
+                    opacity: 0;
+
+                    > li {
+                        &:hover {
+                            opacity: 0.5;
+                        }
+                    }
+                }
+
+                .children-show {
+                    height: auto;
+                    visibility: visible;
+                    opacity: 1;
+                }
+
+                &:hover {
+                    background-color: var(--theme-color);
+                    transform: translateY(-5px);
+
+                    a,
+                    p {
+                        color: white;
+                    }
+                }
+            }
+
+            .hoverHide {
+                background-color: transparent !important;
+                transform: translateY(0) !important;
+
+                a,
+                p {
+                    color: var(--text-color) !important;
+                }
+            }
+        }
+
+        .mobileMenuShow {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+    }
+}
+
+@media screen and (max-width: 560px) {
+    .title {
+        flex-direction: column;
+        align-items: flex-start;
+
+        h1 {
+            font-size: 1.5rem;
         }
     }
 }

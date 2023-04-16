@@ -1,6 +1,6 @@
 <template>
     <div id="sidebar">
-        <div class="tools">
+        <div class="tools search">
             <div class="content">
                 <div class="search">
                     <search theme="outline" size="20" />
@@ -48,8 +48,6 @@
                 </div>
             </div>
         </div>
-        <!-- 侧边分割线 -->
-        <div id="splitLine"></div>
     </div>
 </template>
 
@@ -63,7 +61,7 @@ const router = useRouter();
 /**
  * 获取博客信息
  */
-const { data: blogInfo } = await http.configures.getBlogInfo();
+const blogInfo = await http.configures.getBlogInfo();
 
 onMounted(() => {
     timeUtil.getTimeDifference(
@@ -86,9 +84,11 @@ function searchGo() {
 <style scoped lang="less">
 #sidebar {
     position: relative;
+    padding-right: 20px;
+    box-sizing: border-box;
 
-    > div:not(:last-child) {
-        width: 90%;
+    > div {
+        width: 100%;
         border-radius: 20px;
         overflow: hidden;
         margin-bottom: 20px;
@@ -119,7 +119,7 @@ function searchGo() {
     .adminDescription {
         background-color: var(--theme-color);
         color: white;
-        padding: 20px 30px;
+        padding: 30px 30px;
         font-weight: 300;
         position: relative;
     }
@@ -175,6 +175,9 @@ function searchGo() {
 }
 
 #lovexhj {
+    max-width: 300px;
+    margin: 0 auto;
+
     .lovexhjImg {
         display: flex;
         justify-content: space-evenly;
@@ -193,21 +196,5 @@ function searchGo() {
         color: #999999;
         text-align: center;
     }
-}
-
-#splitLine {
-    position: absolute;
-    top: 0;
-    right: 0;
-    height: 100%;
-    width: 2px !important;
-    height: 100%;
-    background-image: linear-gradient(
-        to bottom,
-        var(--background-color-2),
-        var(--background-color-1) 50px 90%,
-        var(--background-color-2)
-    );
-    box-shadow: none !important;
 }
 </style>

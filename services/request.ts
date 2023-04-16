@@ -7,6 +7,7 @@
  */
 
 import loading from "@/utils/loading";
+import { ElNotification } from "element-plus";
 
 /**
  * 请求参数
@@ -24,6 +25,7 @@ interface IUseFetchOptions {
 interface HttpConfig {
     url: string;
     // method: "GET" | "POST" | "PUT" | "DELETE";
+    method: any;
     params?: any;
     body?: any;
     options?: IUseFetchOptions;
@@ -63,17 +65,24 @@ export default async function http<T>(config: HttpConfig) {
                     loading.value.state = false;
                 }, loading.value.delay);
             }
+
             return response._data;
         },
         onResponseError({ request, response, options }) {
+            console.log("报错了");
+
             if (config.errorCallBack) {
                 config.errorCallBack(response);
             }
         }
     });
 
-    return {
-        ...responseData,
-        data: computed(() => responseData.data.value?.data)
-    };
+    if (!responseData.data.value) {
+        return Promise.reject();
+    }
+    if (responseData.data.value.code == 400) {
+        ElNotification.warning(responseData.data.value.msg);
+        return Promise.reject();
+    }
+    return Promise.resolve(computed(() => responseData.data.value?.data));
 }

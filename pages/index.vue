@@ -16,7 +16,7 @@
 import * as articleType from "@/services/acticle/type";
 
 const articleSearch = reactive<articleType.IGetArticleList>({
-    pageSize: 10
+    pageSize: 20
 });
 </script>
 

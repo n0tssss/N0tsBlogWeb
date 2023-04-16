@@ -42,7 +42,7 @@ watch(
             loadingElement = ElLoading.service({
                 lock: true,
                 body: true,
-                text: "全力加载中...",
+                text: "稍等哥们...",
                 fullscreen: true
             });
         } else if (loadingElement) {
@@ -52,7 +52,7 @@ watch(
 );
 
 // 博客信息获取配置
-const { data: blogInfo } = await http.configures.getBlogInfo();
+const blogInfo = await http.configures.getBlogInfo();
 useHead({
     title: `${blogInfo.value?.blogTitle} - ${blogInfo.value?.blogSubTitle}`,
     meta: [
@@ -85,15 +85,15 @@ useHead({
 }
 
 #main {
-    width: 1100px;
+    width: 1300px;
     min-height: 95%;
     border-radius: 30px;
     background: var(--background-color-1);
     margin: 0 auto;
     box-shadow: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px,
         rgba(0, 0, 0, 0.3) 0px 30px 60px -30px;
-    transform: translateY(100px);
     opacity: 0;
+    margin-bottom: 100px;
 }
 
 .mainShow {
@@ -102,11 +102,9 @@ useHead({
 
 @keyframes mainShow {
     0% {
-        transform: translateY(300px);
         opacity: 0;
     }
     100% {
-        transform: translateY(0);
         opacity: 1;
     }
 }
@@ -126,8 +124,45 @@ useHead({
     }
 
     > div:nth-child(1) {
-        width: 30%;
-        min-width: 30%;
+        min-width: 300px;
+        width: 300px;
+    }
+}
+
+@media screen and (max-width: 1350px) {
+    #main {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 960px) {
+    #blank {
+        height: 3%;
+    }
+
+    #main {
+        width: 100%;
+    }
+
+    #nuxtPage {
+        flex-direction: column-reverse;
+        padding: 10px;
+        margin: 25px 5px;
+
+        #sidebar {
+            min-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 30px 0;
+
+            > div {
+                margin-bottom: 30px;
+
+                &:hover {
+                    transform: scale(1) rotate(0) translateY(-5px);
+                }
+            }
+        }
     }
 }
 </style>

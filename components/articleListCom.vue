@@ -7,6 +7,8 @@
 -->
 <template>
     <div id="articleList">
+        <!-- 侧边分割线 -->
+        <div id="splitLine"></div>
         <p class="searchText" v-if="articleList && props.articleSearch?.title">
             “<span style="color: red">{{ props.articleSearch?.title }}</span
             >” 的搜索结果共有：{{ articleList?.totalSize }}
@@ -20,28 +22,66 @@
             {{ articleList.totalSize }}
             篇文章
         </p>
-        <nuxt-link
-            v-for="(article, index) in articleList?.rows"
-            :key="index"
-            :to="article.id + '.html'"
-        >
-            <div class="dot"></div>
-            <p class="title" v-html="article.title"></p>
-            <div
-                class="img"
-                v-if="article.images.length > 0 && article.images[0] != ''"
-            >
-                <img :src="article.images[0]" :alt="article.images[0]" />
+        <div class="articleBox waterfall">
+            <div v-for="(item1, index1) in articleWaterfall" :key="index1">
+                <nuxt-link
+                    v-for="(article, index) in item1"
+                    :key="index"
+                    :to="article.id + '.html'"
+                    class="articleLink scroll-animation"
+                >
+                    <div>
+                        <p class="title" v-html="article.title"></p>
+                        <div
+                            class="img"
+                            v-if="
+                                article.images.length > 0 &&
+                                article.images[0] != ''
+                            "
+                        >
+                            <img
+                                :src="article.images[0]"
+                                :alt="article.images[0]"
+                            />
+                        </div>
+                        <p class="introduction">{{ article.introduction }}</p>
+                    </div>
+                </nuxt-link>
             </div>
-            <p class="introduction">{{ article.introduction }}</p>
-        </nuxt-link>
+        </div>
+        <div class="articleBox articleRow">
+            <nuxt-link
+                v-for="(article, index) in articleList?.rows"
+                :key="index"
+                :to="article.id + '.html'"
+                class="articleLink scroll-animation"
+            >
+                <div>
+                    <div class="dot"></div>
+                    <p class="title" v-html="article.title"></p>
+                    <div
+                        class="img"
+                        v-if="
+                            article.images.length > 0 && article.images[0] != ''
+                        "
+                    >
+                        <img
+                            :src="article.images[0]"
+                            :alt="article.images[0]"
+                        />
+                    </div>
+                    <p class="introduction">{{ article.introduction }}</p>
+                </div>
+            </nuxt-link>
+        </div>
         <el-pagination
             v-if="articleList"
             background
-            layout="prev, pager, next, total"
+            layout="prev, pager, next"
             :page-count="articleList.totalPage"
             :total="articleList.totalSize"
             v-model:current-page="articleSearch.pageIndex"
+            small
         />
     </div>
 </template>
@@ -50,6 +90,11 @@
 import http from "@/services/index";
 import * as articleType from "@/services/acticle/type";
 import pageUtil from "@/utils/pageUtil";
+import scrollAnimationUtil from "@/utils/scrollAnimationUtil";
+
+onMounted(() => {
+    scrollAnimationUtil("scroll-animation", "__nuxt");
+});
 
 const route = useRoute();
 
@@ -63,7 +108,8 @@ const props = defineProps<{
 const articleSearch = reactive<articleType.IGetArticleList>(
     props.articleSearch ? props.articleSearch : {}
 );
-const { data: articleList } = await http.acticle.getList(articleSearch);
+const articleList = await http.acticle.getList(articleSearch);
+const articleWaterfall = ref<Array<Array<articleType.IArticle>>>([[], []]);
 console.log("🚀 文章列表 | articleList", articleList);
 
 /**
@@ -76,6 +122,9 @@ watch(
     }
 );
 
+/**
+ * 搜索关键字重置分页数据
+ */
 watch(
     () => route.query.s,
     () => {
@@ -84,17 +133,57 @@ watch(
     }
 );
 
+/**
+ * 搜索分类重置分页数据
+ */
 watch(
     () => articleSearch.classifyAlias,
     () => {
         articleSearch.pageIndex = 1;
     }
 );
+
+/**
+ * 文章瀑布流处理，拆成俩数组
+ */
+watch(
+    () => articleList.value,
+    () => {
+        articleWaterfall.value = [[], []];
+        articleList.value?.rows.forEach((item, i) => {
+            if (i % 2 == 0) {
+                articleWaterfall.value[0].push(item);
+            } else {
+                articleWaterfall.value[1].push(item);
+            }
+        });
+    },
+    {
+        immediate: true
+    }
+);
 </script>
 
 <style scoped lang="less">
+#splitLine {
+    position: absolute;
+    top: 0;
+    left: -32px;
+    height: 100%;
+    width: 2px !important;
+    height: 100%;
+    background-image: linear-gradient(
+        to bottom,
+        var(--background-color-2),
+        var(--background-color-1) 50px 90%,
+        var(--background-color-2)
+    );
+    box-shadow: none !important;
+}
+
 #articleList {
     margin-left: 30px;
+    position: relative;
 
     .searchText {
         font-size: 20px;
@@ -103,71 +192,126 @@ watch(
         margin-bottom: 20px;
     }
 
-    > a {
-        display: block;
-        color: var(--text-color);
-        background-color: var(--background-color-1);
-        padding: 20px 30px;
-        border-radius: 20px;
-        margin-bottom: 50px;
-        position: relative;
-        box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.2);
+    .articleBox {
+        display: flex;
+        justify-content: space-between;
 
-        &:hover {
-            transform: translateY(-10px);
-            box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+        > div {
+            width: 48.5%;
         }
 
-        .title {
-            font-size: 1.4rem;
-            font-weight: bold;
-            padding-bottom: 10px;
-            margin-bottom: 20px;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .img {
+        .articleLink {
             width: 100%;
-            height: 200px;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
+            display: block;
+            color: var(--text-color);
+            background-color: var(--background-color-1);
+            box-sizing: border-box;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: scale(0);
 
-            img {
+            > div {
+                padding: 20px 30px;
+            }
+
+            &:hover {
+                transform: translateY(-10px);
+                box-shadow: 5px 5px 10px rgba(0, 0, 0, 0.3);
+            }
+
+            .title {
+                font-size: 1.4rem;
+                font-weight: bold;
+                padding-bottom: 10px;
+                margin-bottom: 20px;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .img {
                 width: 100%;
-                object-fit: cover;
+                max-height: 200px;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+
+                img {
+                    width: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .introduction {
+                font-weight: 300;
+                margin-top: 10px;
             }
         }
 
-        .introduction {
-            font-weight: 300;
-            margin-top: 10px;
+        .scroll-animation-show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .dot {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            width: 10px;
+            height: 10px;
+            background-color: var(--background-color-2);
+            transform: translateX(-50%);
+            border-radius: 50%;
+            box-shadow: 0 0 0 5px var(--theme-color),
+                0 0 0 10px var(--background-color-1);
+
+            &::after {
+                content: "";
+                display: block;
+                width: 20px;
+                height: 13px;
+                border-radius: 20px 0 0;
+                border-left: 2px solid var(--background-color-1);
+                border-top: 2px solid var(--background-color-1);
+                position: absolute;
+                left: -27px;
+                top: 5px;
+            }
         }
     }
 
-    .dot {
-        position: absolute;
-        top: 30px;
-        left: 0;
-        width: 10px;
-        height: 10px;
-        background-color: var(--background-color-2);
-        transform: translateX(-50%);
-        border-radius: 50%;
-        box-shadow: 0 0 0 5px var(--theme-color),
-            0 0 0 10px var(--background-color-1);
+    .articleRow {
+        display: none;
+    }
 
-        &::after {
-            content: "";
+    @media screen and (max-width: 1225px) {
+        .articleRow {
             display: block;
-            width: 20px;
-            height: 13px;
-            border-radius: 20px 0 0;
-            border-left: 2px solid var(--background-color-1);
-            border-top: 2px solid var(--background-color-1);
-            position: absolute;
-            left: -27px;
-            top: 5px;
+        }
+
+        .waterfall {
+            display: none;
+        }
+    }
+}
+
+@media screen and (max-width: 560px) {
+    #articleList {
+        margin-left: 0;
+
+        #splitLine {
+            display: none;
+        }
+
+        .dot {
+            display: none;
+        }
+
+        .articleLink {
+            > div {
+                padding: 20px 15px !important;
+            }
         }
     }
 }

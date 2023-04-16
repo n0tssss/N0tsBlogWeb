@@ -7,6 +7,8 @@
  * @Mail：mail@n0ts.cn
  */
 
+import sitemap from "./static/sitemap";
+
 export default defineNuxtConfig({
     app: {
         head: {
@@ -14,7 +16,10 @@ export default defineNuxtConfig({
             viewport: "width=device-width, initial-scale=1.0"
         },
         // 页面过渡
-        pageTransition: { name: "page", mode: "out-in" }
+        pageTransition: { name: "page", mode: "out-in" },
+        cdnURL: "https://cos.n0ts.cn/n0ts-blog/"
     },
-    css: ["@/assets/css/global.less", "@/assets/css/themes.less"]
+    css: ["@/assets/css/global.less", "@/assets/css/themes.less"],
+    modules: ["@funken-studio/sitemap-nuxt-3"],
+    sitemap: sitemap
 });
