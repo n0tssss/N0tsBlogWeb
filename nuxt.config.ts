@@ -17,7 +17,7 @@ export default defineNuxtConfig({
         },
         // 页面过渡
         pageTransition: { name: "page", mode: "out-in" },
-        cdnURL: "https://cos.n0ts.top/n0ts-blog/"
+        cdnURL: "https://n0tssss.oss-cn-shanghai.aliyuncs.com/n0ts-blog/"
     },
     css: ["@/assets/css/global.less", "@/assets/css/themes.less"],
     modules: ["@funken-studio/sitemap-nuxt-3"],
