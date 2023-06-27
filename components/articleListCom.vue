@@ -27,7 +27,7 @@
                 <nuxt-link
                     v-for="(article, index) in item1"
                     :key="index"
-                    :to="article.id + '.html'"
+                    :to="'/' + article.id + '.html'"
                     class="articleLink scroll-animation"
                 >
                     <div>

@@ -9,6 +9,6 @@
 export default defineAppConfig({
     baseAPI:
         process.env.NODE_ENV === "production"
-            ? "https://blogapi.n0ts.cn"
-            : "https://blogapi.n0ts.cn"
+            ? "https://blogapi.n0ts.top"
+            : "https://blogapi.n0ts.top"
 });
