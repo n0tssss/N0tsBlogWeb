@@ -3,7 +3,7 @@
  * @Date: 2023-02-06 16:34:55
  * @Description: 配置 type
  * @FilePath: /nuts-blog-web/services/configures/type.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 /**

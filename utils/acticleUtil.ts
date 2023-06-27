@@ -3,7 +3,7 @@
  * @Date: 2023-02-09 16:01:05
  * @Description: 文章工具类
  * @FilePath: /nuts-blog-web/utils/acticleUtil.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 export default {

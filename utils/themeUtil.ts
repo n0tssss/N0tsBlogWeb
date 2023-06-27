@@ -3,7 +3,7 @@
  * @Date: 2023-02-15 10:49:01
  * @Description: 主题色配置
  * @FilePath: /nuts-blog-web/utils/themeUtil.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 const themeCache = ref<any>("");

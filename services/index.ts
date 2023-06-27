@@ -3,7 +3,7 @@
  * @Date: 2023-01-12 13:15:00
  * @Description:
  * @FilePath: /nuts-blog-web/services/index.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import acticle from "./acticle/acticle";

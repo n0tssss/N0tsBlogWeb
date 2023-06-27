@@ -1,7 +1,7 @@
 
 import type { CustomAppConfig } from 'nuxt/schema'
 import type { Defu } from 'defu'
-import cfg0 from "/Users/n0ts/Project/Vue/nuts-blog-web/app.config"
+import cfg0 from "/Users/n0ts/Projects/nuts-blog-web/app.config"
 
 declare const inlineConfig = {}
 type ResolvedAppConfig = Defu<typeof inlineConfig, [typeof cfg0]>

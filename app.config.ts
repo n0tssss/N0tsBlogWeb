@@ -3,7 +3,7 @@
  * @Date: 2023-01-06 11:38:47
  * @Description: 项目公共配置
  * @FilePath: /nuts-blog-web/app.config.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 export default defineAppConfig({

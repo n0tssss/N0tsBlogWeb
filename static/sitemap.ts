@@ -3,15 +3,15 @@
  * @Date: 2023-04-07 10:22:29
  * @Description: sitemap
  * @FilePath: /nuts-blog-web/static/sitemap.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 const sitemap = {
-    hostname: "https://blog.n0ts.cn",
+    hostname: "https://blog.n0ts.top",
     cacheTime: 1,
     routes: async () => {
         const articleList: any = await $fetch(
-            "https://blogapi.n0ts.cn/api/pc/article/sitemap"
+            "https://blogapi.n0ts.top/api/pc/article/sitemap"
         );
 
         return articleList.data.map((item: any) => {

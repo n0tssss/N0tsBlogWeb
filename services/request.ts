@@ -3,7 +3,7 @@
  * @Date: 2023-01-08 14:19:25
  * @Description: api 配置
  * @FilePath: /nuts-blog-web/services/request.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import loading from "@/utils/loading";

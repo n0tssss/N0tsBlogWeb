@@ -3,7 +3,7 @@
  * @Date: 2023-01-06 15:01:47
  * @Description: 文章
  * @FilePath: /nuts-blog-web/pages/[id].vue
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
 -->
 <template>
     <div id="articleInfo">
@@ -100,7 +100,7 @@
                             <p>网站</p>
                             <input
                                 type="text"
-                                placeholder="例：https://blog.n0ts.cn"
+                                placeholder="例：https://blog.n0ts.top"
                                 v-model="replyData.url"
                             />
                         </div>

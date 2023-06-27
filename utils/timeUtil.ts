@@ -3,7 +3,7 @@
  * @Date: 2023-02-10 10:44:10
  * @Description:
  * @FilePath: /nuts-blog-web/utils/timeUtil.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 export default {
     /**

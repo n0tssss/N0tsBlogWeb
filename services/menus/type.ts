@@ -3,7 +3,7 @@
  * @Date: 2023-02-08 09:34:46
  * @Description: 菜单类型
  * @FilePath: /nuts-blog-web/services/menus/type.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 export interface IMenus {

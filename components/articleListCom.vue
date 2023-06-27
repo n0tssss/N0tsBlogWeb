@@ -3,7 +3,7 @@
  * @Date: 2023-03-01 14:01:29
  * @Description: 文章列表
  * @FilePath: /nuts-blog-web/components/articleListCom.vue
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
 -->
 <template>
     <div id="articleList">

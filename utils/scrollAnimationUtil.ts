@@ -3,7 +3,7 @@
  * @Date: 2023-03-30 11:31:59
  * @Description: 滚动动画
  * @FilePath: /nuts-blog-web/utils/scrollAnimationUtil.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import loading from "./loading";

@@ -3,7 +3,7 @@
  * @Date: 2023-01-12 13:17:39
  * @Description: 文章 type
  * @FilePath: /nuts-blog-web/services/acticle/type.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import { IGetPageInfo } from "@/services/types/GetPageInfo";

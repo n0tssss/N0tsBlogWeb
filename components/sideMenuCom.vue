@@ -3,7 +3,7 @@
  * @Date: 2023-02-17 08:58:03
  * @Description: 侧边菜单
  * @FilePath: /nuts-blog-web/components/sideMenuCom.vue
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
 -->
 <template>
     <div id="sideMenu">

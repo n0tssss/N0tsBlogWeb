@@ -3,7 +3,7 @@
  * @Date: 2022-11-17 19:24:36
  * @Description: main
  * @FilePath: /nuts-blog-web/app.vue
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
 -->
 
 <template>

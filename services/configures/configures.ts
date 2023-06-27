@@ -3,7 +3,7 @@
  * @Date: 2023-02-06 16:29:56
  * @Description: 配置 api
  * @FilePath: /nuts-blog-web/services/configures/configures.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import http from "@/services/request";

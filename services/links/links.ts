@@ -3,7 +3,7 @@
  * @Date: 2023-03-29 11:16:21
  * @Description: link api
  * @FilePath: /nuts-blog-web/services/links/links.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import http from "@/services/request";

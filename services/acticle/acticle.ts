@@ -3,7 +3,7 @@
  * @Date: 2023-01-12 13:13:43
  * @Description: 文章 api
  * @FilePath: /nuts-blog-web/services/acticle/acticle.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import http from "@/services/request";

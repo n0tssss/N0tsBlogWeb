@@ -3,7 +3,7 @@
  * @Date: 2023-01-09 16:49:19
  * @Description: 头部组件
  * @FilePath: /nuts-blog-web/components/headerCom.vue
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
 -->
 
 <template>

@@ -4,7 +4,7 @@
  * @Description: nuxt 公共配置
  * https://nuxt.com/docs/api/configuration/nuxt-config
  * @FilePath: /nuts-blog-web/nuxt.config.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import sitemap from "./static/sitemap";
@@ -17,7 +17,7 @@ export default defineNuxtConfig({
         },
         // 页面过渡
         pageTransition: { name: "page", mode: "out-in" },
-        cdnURL: "https://cos.n0ts.cn/n0ts-blog/"
+        cdnURL: "https://cos.n0ts.top/n0ts-blog/"
     },
     css: ["@/assets/css/global.less", "@/assets/css/themes.less"],
     modules: ["@funken-studio/sitemap-nuxt-3"],

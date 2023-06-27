@@ -3,7 +3,7 @@
  * @Date: 2023-02-15 10:05:26
  * @Description: loading
  * @FilePath: /nuts-blog-web/utils/loading.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 let loading = ref({

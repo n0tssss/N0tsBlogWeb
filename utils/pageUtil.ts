@@ -3,7 +3,7 @@
  * @Date: 2023-02-21 15:36:11
  * @Description: 页面工具
  * @FilePath: /nuts-blog-web/utils/pageUtil.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 export default {

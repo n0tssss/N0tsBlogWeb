@@ -3,7 +3,7 @@
  * @Date: 2023-01-09 15:58:08
  * @Description: 分页响应
  * @FilePath: /nuts-blog-web/services/types/PageInfo.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 export default class PageInfo<T> {

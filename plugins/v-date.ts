@@ -3,7 +3,7 @@
  * @Date: 2023-03-21 11:53:32
  * @Description: date 转换
  * @FilePath: /nuts-blog-web/plugins/v-date.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 export default defineNuxtPlugin((nuxtApp) => {
     nuxtApp.vueApp.directive("date", {

@@ -3,7 +3,7 @@
  * @Date: 2023-01-06 14:51:41
  * @Description: vite 配置
  * @FilePath: /nuts-blog-web/vite.config.js
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import path from "path";

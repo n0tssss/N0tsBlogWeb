@@ -3,7 +3,7 @@
  * @Date: 2023-02-10 11:49:44
  * @Description: element ui plus
  * @FilePath: /nuts-blog-web/plugins/elementui-plus.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import { defineNuxtPlugin } from "#app";

@@ -3,7 +3,7 @@
  * @Date: 2023-02-23 16:20:04
  * @Description: 搜索页
  * @FilePath: /nuts-blog-web/pages/search.vue
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
 -->
 
 <template>

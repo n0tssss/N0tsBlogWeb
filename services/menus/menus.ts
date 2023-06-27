@@ -3,7 +3,7 @@
  * @Date: 2023-02-08 09:31:48
  * @Description: 菜单 api
  * @FilePath: /nuts-blog-web/services/menus/menus.ts
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
  */
 
 import http from "@/services/request";

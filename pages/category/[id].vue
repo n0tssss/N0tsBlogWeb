@@ -3,7 +3,7 @@
  * @Date: 2023-01-06 15:01:47
  * @Description: 分类页面
  * @FilePath: /nuts-blog-web/pages/category/[id].vue
- * @Mail：mail@n0ts.cn
+ * @Mail：mail@n0ts.top
 -->
 <template>
     <div id="category">
