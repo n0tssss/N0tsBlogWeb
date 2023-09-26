@@ -48,6 +48,7 @@ interface IResponse<T> {
  */
 export default async function http<T>(config: HttpConfig) {
     const appConfig = useAppConfig();
+    // @ts-ignore
     config.url = appConfig.baseAPI + config.url;
 
     const responseData = await useFetch<IResponse<T>>(config.url, {

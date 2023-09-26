@@ -21,5 +21,6 @@ export default defineNuxtConfig({
     },
     css: ["@/assets/css/global.less", "@/assets/css/themes.less"],
     modules: ["@funken-studio/sitemap-nuxt-3"],
+    // @ts-ignore
     sitemap: sitemap
 });
