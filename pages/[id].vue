@@ -383,7 +383,8 @@ function imgError(e: Event) {
  * Gravatar 头像
  */
 function gravatar(mail: string) {
-    return `https://sdn.geekzu.org/avatar/${md5(mail)}?d=robohash`;
+    // return `https://sdn.geekzu.org/avatar/${md5(mail)}?d=robohash`;
+    return `https://cravatar.cn/avatar/${md5(mail)}?d=robohash&s=500`;
 }
 
 // 评论数据

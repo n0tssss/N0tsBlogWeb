@@ -212,6 +212,7 @@ watch(
             box-shadow: 3px 3px 3px rgba(0, 0, 0, 0.2);
             opacity: 0;
             transform: scale(0);
+            word-break: break-word;
 
             > div {
                 padding: 20px 30px;
