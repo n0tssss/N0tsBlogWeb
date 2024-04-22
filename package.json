@@ -10,7 +10,7 @@
         "start": "cross-env PORT=3003 HOST=localhost node .output/server/index.mjs"
     },
     "devDependencies": {
-        "nuxt": "^3.3.1"
+        "nuxt": "^3.11.2"
     },
     "dependencies": {
         "@funken-studio/sitemap-nuxt-3": "^4.0.4",

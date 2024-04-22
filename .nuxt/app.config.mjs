@@ -1,8 +1,20 @@
 
-import { defuFn } from '/Users/n0ts/Projects/nuts-blog-web/node_modules/defu/dist/defu.mjs'
+import { updateAppConfig } from '#app/config'
+import { defuFn } from 'defu'
 
-const inlineConfig = {}
+const inlineConfig = {
+  "nuxt": {
+    "buildId": "dev"
+  }
+}
 
-import cfg0 from "/Users/n0ts/Projects/nuts-blog-web/app.config.ts"
+// Vite - webpack is handled directly in #app/config
+if (import.meta.hot) {
+  import.meta.hot.accept((newModule) => {
+    updateAppConfig(newModule.default)
+  })
+}
 
-export default /* #__PURE__ */ defuFn(cfg0, inlineConfig)
+import cfg0 from "D:/project/vue/nuts-blog-web/app.config.ts"
+
+export default /*@__PURE__*/ defuFn(cfg0, inlineConfig)
