@@ -117,7 +117,7 @@
         "./imports"
       ],
       "#app-manifest": [
-        "./manifest/meta/a9aba3e8-0439-45b2-b8d8-7383453a38db.json"
+        "./manifest/meta/581ead3d-83b8-42b4-a907-182bd558463d.json"
       ],
       "#components": [
         "./components"
@@ -141,7 +141,7 @@
     "noUncheckedIndexedAccess": false,
     "forceConsistentCasingInFileNames": true,
     "noImplicitOverride": true,
-    "module": "ESNext",
+    "module": "preserve",
     "noEmit": true,
     "lib": [
       "ESNext",
@@ -163,6 +163,8 @@
     "../**/*",
     "../node_modules/@funken-studio/sitemap-nuxt-3/runtime",
     "../node_modules/@funken-studio/sitemap-nuxt-3/dist/runtime",
+    "../node_modules/@element-plus/nuxt/runtime",
+    "../node_modules/@element-plus/nuxt/dist/runtime",
     "../node_modules/@nuxt/devtools/runtime",
     "../node_modules/@nuxt/devtools/dist/runtime",
     "../node_modules/@nuxt/telemetry/runtime",
@@ -174,10 +176,13 @@
     "../node_modules",
     "../node_modules/nuxt/node_modules",
     "../node_modules/@funken-studio/sitemap-nuxt-3/node_modules",
+    "../node_modules/@element-plus/nuxt/node_modules",
     "../node_modules/@nuxt/devtools/node_modules",
     "../node_modules/@nuxt/telemetry/node_modules",
     "../node_modules/@funken-studio/sitemap-nuxt-3/runtime/server",
     "../node_modules/@funken-studio/sitemap-nuxt-3/dist/runtime/server",
+    "../node_modules/@element-plus/nuxt/runtime/server",
+    "../node_modules/@element-plus/nuxt/dist/runtime/server",
     "../node_modules/@nuxt/devtools/runtime/server",
     "../node_modules/@nuxt/devtools/dist/runtime/server",
     "../node_modules/@nuxt/telemetry/runtime/server",

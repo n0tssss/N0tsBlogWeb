@@ -10,17 +10,21 @@
 import sitemap from "./static/sitemap";
 
 export default defineNuxtConfig({
-    app: {
-        head: {
-            charset: "UTF-8",
-            viewport: "width=device-width, initial-scale=1.0"
-        },
-        // 页面过渡
-        pageTransition: { name: "page", mode: "out-in" },
-        cdnURL: "https://n0tssss.oss-cn-shanghai.aliyuncs.com/n0ts-blog/"
-    },
-    css: ["@/assets/css/global.less", "@/assets/css/themes.less"],
-    modules: ["@funken-studio/sitemap-nuxt-3"],
-    // @ts-ignore
-    sitemap: sitemap
+ app: {
+     head: {
+         charset: "UTF-8",
+         viewport: "width=device-width, initial-scale=1.0"
+     },
+     // 页面过渡
+     pageTransition: { name: "page", mode: "out-in" },
+     cdnURL: "https://n0tssss.oss-cn-shanghai.aliyuncs.com/n0ts-blog/"
+ },
+
+ css: ["@/assets/css/global.less", "@/assets/css/themes.less"],
+ modules: ["@funken-studio/sitemap-nuxt-3", "@element-plus/nuxt"],
+
+ // @ts-ignore
+ sitemap: sitemap,
+
+ compatibilityDate: "2025-02-10"
 });
