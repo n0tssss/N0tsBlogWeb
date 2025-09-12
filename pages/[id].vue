@@ -210,7 +210,7 @@
                     :page-count="comments.totalPage"
                     :total="comments.totalSize"
                     v-model:current-page="commentSearch.pageIndex"
-                    small
+                    size="small"
                     @current-change="getCommentAndScollTo"
                 />
             </div>

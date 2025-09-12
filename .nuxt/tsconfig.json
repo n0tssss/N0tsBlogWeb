@@ -117,7 +117,7 @@
         "./imports"
       ],
       "#app-manifest": [
-        "./manifest/meta/581ead3d-83b8-42b4-a907-182bd558463d.json"
+        "./manifest/meta/e9b59267-ef34-4ce5-abb8-f355f2fcddf6.json"
       ],
       "#components": [
         "./components"
@@ -141,7 +141,7 @@
     "noUncheckedIndexedAccess": false,
     "forceConsistentCasingInFileNames": true,
     "noImplicitOverride": true,
-    "module": "preserve",
+    "module": "ESNext",
     "noEmit": true,
     "lib": [
       "ESNext",

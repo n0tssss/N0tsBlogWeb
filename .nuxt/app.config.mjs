@@ -13,6 +13,6 @@ if (import.meta.hot) {
   })
 }
 
-import cfg0 from "E:/project/nuts-blog-web/app.config.ts"
+import cfg0 from "D:/project/nuts-blog-web/app.config.ts"
 
 export default /*@__PURE__*/ defuFn(cfg0, inlineConfig)

@@ -81,7 +81,7 @@
             :page-count="articleList.totalPage"
             :total="articleList.totalSize"
             v-model:current-page="articleSearch.pageIndex"
-            small
+            size="small"
         />
     </div>
 </template>
